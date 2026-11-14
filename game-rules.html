@@ -14,7 +14,7 @@
     .quick{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.quick h2{margin:0 0 26px;font:800 clamp(34px,6vw,68px)/.9 var(--tech);letter-spacing:-.04em}.quick-list{display:grid;gap:7px}.quick-list div{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);background:rgba(8,39,27,.55)}.quick-list b{color:var(--lime);font:800 17px var(--tech)}.quick-list strong{display:block;font-size:13px}.quick-list small{display:block;margin-top:4px;color:rgba(244,246,233,.45);font-size:10px}.demo{position:relative;min-height:330px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 46%,#0b3826,#03130d 68%)}.demo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(199,240,74,.04) 50%),linear-gradient(transparent 49.8%,rgba(199,240,74,.04) 50%);background-size:42px 42px}.demo-line{position:absolute;left:50%;top:45%;width:42%;height:4px;background:var(--lime);box-shadow:0 0 18px var(--lime);transform-origin:left;transform:rotate(-24deg)}.demo-point,.demo-target{position:absolute;left:48%;top:42%;width:18px;height:18px;border:2px solid var(--lime);background:#071f16;transform:rotate(45deg)}.demo-target{left:82%;top:26%;border-color:#f4f6e9}.demo-note{position:absolute;left:18px;top:18px;color:rgba(244,246,233,.48);font:700 7px var(--tech);letter-spacing:.12em}.demo-button{position:absolute;left:50%;bottom:24px;width:170px;padding:17px;text-align:center;background:var(--lime);color:var(--soil);font:800 12px var(--tech);letter-spacing:.12em;transform:translateX(-50%)}.demo-caption{position:absolute;left:50%;bottom:83px;width:100%;text-align:center;color:rgba(244,246,233,.55);font-size:10px;transform:translateX(-50%)}
     .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.step,.mission,.node,.tier{border:1px solid var(--line);background:rgba(8,39,27,.64)}.step{min-height:190px;padding:24px}.step b{color:var(--lime);font:700 24px var(--tech)}.step h3{margin:30px 0 10px;font-size:15px}.step p,.mission p,.node p,.tier p{margin:0;color:rgba(244,246,233,.52);font-size:11px;line-height:1.75}
     .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mission{padding:25px}.mission span{display:block;color:rgba(244,246,233,.35);font:700 7px var(--tech);letter-spacing:.14em}.mission strong{display:block;margin:10px 0 17px;color:var(--lime);font:800 28px var(--tech)}
-    .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.node{padding:22px}.node i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border:2px solid currentColor;transform:rotate(45deg);font:800 13px var(--tech);font-style:normal}.node i b{transform:rotate(-45deg)}.node h3{margin:0 0 9px;font:700 11px var(--tech);letter-spacing:.08em}.direction{color:var(--lime)}.reverse{color:var(--blue)}.boost{color:var(--gold)}.pulse{color:var(--pink)}.warp{color:var(--purple)}.exit{color:#c4a9ff}
+    .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.node{padding:22px}.node i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border:2px solid currentColor;transform:rotate(45deg);font:800 13px var(--tech);font-style:normal}.node i b{transform:rotate(-45deg)}.node h3{margin:0 0 9px;font:700 11px var(--tech);letter-spacing:.08em}.key{color:var(--gold)}.lock{color:#ff9b4a}.chain{color:#61e6c7}.link{color:var(--blue)}.fuse{color:var(--pink)}.defuse{color:#7fe870}.warp{color:var(--purple)}.exit{color:#c4a9ff}
     .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tier{padding:22px}.tier b{display:block;color:var(--lime);font:700 8px var(--tech);letter-spacing:.12em}.tier strong{display:block;margin:12px 0;font:800 20px var(--tech)}.final-tier{border-color:rgba(240,90,166,.48);background:linear-gradient(140deg,rgba(240,90,166,.12),rgba(8,39,27,.7))}.final-tier b,.final-tier strong{color:var(--pink)}
     .cta{display:flex;justify-content:space-between;align-items:center;padding-top:72px}.cta h2{margin:0;font:800 clamp(35px,7vw,80px)/.88 var(--tech)}.cta a{padding:18px 26px;background:var(--lime);color:var(--soil);font:800 10px var(--tech);letter-spacing:.12em}
     @media(max-width:760px){main{padding-top:55px}.route-mark{display:none}.quick{grid-template-columns:1fr}.demo{min-height:290px}.steps{grid-template-columns:1fr 1fr}.missions{grid-template-columns:1fr}.nodes{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:12px}.cta{align-items:flex-start;flex-direction:column;gap:28px}}
@@ -41,7 +41,7 @@
         <div class="steps">
           <article class="step"><b>01</b><h3>今いる点を押す</h3><p>十字マークがある現在点を押します。スマホでは指、PCではマウスを使います。</p></article>
           <article class="step"><b>02</b><h3>線を引っ張る</h3><p>押したまま次の点まで動かし、その点の上で離すと線がつながります。</p></article>
-          <article class="step"><b>03</b><h3>矢印の向きを確認</h3><p>↻と↺は現在のフロー方向です。矢印が同じ点だけ接続でき、Rを通ると方向が反転します。</p></article>
+          <article class="step"><b>03</b><h3>記号の順番を読む</h3><p>K→Lや1→2など、特殊点は決められた順番で通ります。待つ操作はありません。</p></article>
           <article class="step"><b>04</b><h3>最後にGへ</h3><p>虹色のGは必ず最後です。途中でGへ接続するとゲームオーバーになります。</p></article>
         </div>
       </section>
@@ -58,10 +58,12 @@
       <section>
         <div class="section-head"><h2>SPECIAL NODE</h2><p>特殊ノード</p></div>
         <div class="nodes">
-          <article class="node direction"><i><b>↻</b></i><h3>DIRECTION GATE</h3><p>現在のフローが↻なら↻、↺なら↺の点だけ接続できます。</p></article>
-          <article class="node reverse"><i><b>R</b></i><h3>REVERSE</h3><p>フロー方向を反転し、反対向きの方向ゲートを開きます。</p></article>
-          <article class="node boost"><i><b>B</b></i><h3>BOOST</h3><p>接続後、次の点へ線が吸着する範囲が広がります。</p></article>
-          <article class="node pulse"><i><b>P</b></i><h3>PULSE</h3><p>リングが光っている瞬間だけ接続できます。</p></article>
+          <article class="node key"><i><b>K</b></i><h3>KEY</h3><p>Kを通ると鍵を入手します。鍵を持った状態でLを開けます。</p></article>
+          <article class="node lock"><i><b>L</b></i><h3>LOCK</h3><p>Kを通る前は接続できません。開けると鍵を消費します。</p></article>
+          <article class="node chain"><i><b>1</b></i><h3>LINK 1</h3><p>1へ接続したら、次は必ず2へつなぐ連続ルートです。</p></article>
+          <article class="node link"><i><b>2</b></i><h3>LINK 2</h3><p>1の直後だけ接続できます。2までつなぐとチェイン完成です。</p></article>
+          <article class="node fuse"><i><b>F</b></i><h3>FUSE</h3><p>Fを通ると起動。そこから3手以内にDへ向かいます。</p></article>
+          <article class="node defuse"><i><b>D</b></i><h3>DEFUSE</h3><p>作動中のFを解除します。Fより先にDへは入れません。</p></article>
           <article class="node warp"><i><b>W</b></i><h3>WARP</h3><p>ワープ入口。接続するとEへ移動します。</p></article>
           <article class="node exit"><i><b>E</b></i><h3>EXIT</h3><p>ワープ出口。直接接続することはできません。</p></article>
         </div>
@@ -69,7 +71,7 @@
 
       <section>
         <div class="section-head"><h2>100 STAGES</h2><p>徐々に難しくなる100面</p></div>
-        <div class="tiers"><article class="tier"><b>001—020</b><strong>INTRO</strong><p>5〜6点、交差0〜1回。</p></article><article class="tier"><b>021—040</b><strong>NORMAL</strong><p>7〜8点、交差2〜3回、位相ロック開始。</p></article><article class="tier"><b>041—060</b><strong>HARD</strong><p>9〜10点、交差4〜5回、特殊点複合。</p></article><article class="tier"><b>061—085</b><strong>EXPERT</strong><p>11〜13点、交差6〜8回、ワープとUNDO制限。</p></article><article class="tier final-tier"><b>086—100</b><strong>EXTREME</strong><p>14〜15点、交差9〜15回。100は全ルール複合。</p></article></div>
+        <div class="tiers"><article class="tier"><b>001—020</b><strong>INTRO</strong><p>5〜6点。011からK→Lが登場。</p></article><article class="tier"><b>021—040</b><strong>NORMAL</strong><p>7〜8点、交差2〜3回。1→2が登場。</p></article><article class="tier"><b>041—060</b><strong>HARD</strong><p>9〜10点。位相ロック、051からF→Dが登場。</p></article><article class="tier"><b>061—085</b><strong>EXPERT</strong><p>11〜13点。ワープと各ギミックが切り替わります。</p></article><article class="tier final-tier"><b>086—100</b><strong>EXTREME</strong><p>13〜15点、交差8〜15回。終盤は全ルール複合。</p></article></div>
       </section>
 
       <div class="cta"><h2>READY TO<br>CONNECT?</h2><a href="game.html">STAGE SELECT →</a></div>
