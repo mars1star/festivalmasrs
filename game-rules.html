@@ -25,23 +25,23 @@
     <header class="top"><a class="back" href="index.html"><b>←</b>SITE TOP</a><a class="start" href="game.html">GAME START ↗</a></header>
     <main>
       <section class="hero">
-        <p class="eyebrow">ROTATING AXIS / CONTROL / ROUTE</p>
+        <p class="eyebrow">DRAG LINE / CONTROL / ROUTE</p>
         <h1><span>HOW TO PLAY</span>ONE LINE</h1>
-        <p class="lead">目的は、すべての点を一度ずつ通って最後に虹色のGへ着くこと。線が点に重なった瞬間にCONNECTを押す、タイミングとルート選びのパズルです。</p>
+        <p class="lead">目的は、すべての点を一度ずつ通って最後に虹色のGへ着くこと。今いる点から次の点へ線を引っ張ってつなぐ、ルート選びのパズルです。</p>
         <div class="route-mark" aria-hidden="true"></div>
       </section>
 
       <section class="quick">
-        <div><p class="eyebrow">30 SECOND GUIDE</p><h2>まず、これだけ</h2><div class="quick-list"><div><b>1</b><span><strong>次の点を決める</strong><small>全部の点を一度ずつ通れる順番を考える</small></span></div><div><b>2</b><span><strong>線が点に重なるのを待つ</strong><small>小さい点そのものを押す必要はありません</small></span></div><div><b>3</b><span><strong>CONNECTを押す</strong><small>最後の点は必ず虹色のG</small></span></div></div></div>
-        <div class="demo" aria-label="ゲーム操作のイメージ"><span class="demo-note">LINE + TARGET</span><i class="demo-line"></i><i class="demo-point"></i><i class="demo-target"></i><p class="demo-caption">線と点が重なった瞬間</p><b class="demo-button">CONNECT</b></div>
+        <div><p class="eyebrow">30 SECOND GUIDE</p><h2>まず、これだけ</h2><div class="quick-list"><div><b>1</b><span><strong>次の点を決める</strong><small>全部の点を一度ずつ通れる順番を考える</small></span></div><div><b>2</b><span><strong>今いる点を押したまま動かす</strong><small>マウスでも指でも同じ操作です</small></span></div><div><b>3</b><span><strong>次の点で離す</strong><small>最後の点は必ず虹色のG</small></span></div></div></div>
+        <div class="demo" aria-label="ゲーム操作のイメージ"><span class="demo-note">DRAG TO TARGET</span><i class="demo-line"></i><i class="demo-point"></i><i class="demo-target"></i><p class="demo-caption">今いる点から次の点へ</p><b class="demo-button">DRAG → RELEASE</b></div>
       </section>
 
       <section>
         <div class="section-head"><h2>BASIC</h2><p>基本操作</p></div>
         <div class="steps">
-          <article class="step"><b>01</b><h3>回転線を狙う</h3><p>現在の点を中心に線が回転します。次につなぎたい点へ重なる瞬間を待ちます。</p></article>
-          <article class="step"><b>02</b><h3>CONNECT</h3><p>画面下のCONNECTを押して固定します。PCではスペースキーも使えます。</p></article>
-          <article class="step"><b>03</b><h3>矢印の向きを確認</h3><p>↻は右回転中、↺は左回転中だけ接続できます。Rを通ると回転方向が反転します。</p></article>
+          <article class="step"><b>01</b><h3>今いる点を押す</h3><p>十字マークがある現在点を押します。スマホでは指、PCではマウスを使います。</p></article>
+          <article class="step"><b>02</b><h3>線を引っ張る</h3><p>押したまま次の点まで動かし、その点の上で離すと線がつながります。</p></article>
+          <article class="step"><b>03</b><h3>矢印の向きを確認</h3><p>↻と↺は現在のフロー方向です。矢印が同じ点だけ接続でき、Rを通ると方向が反転します。</p></article>
           <article class="step"><b>04</b><h3>最後にGへ</h3><p>虹色のGは必ず最後です。途中でGへ接続するとゲームオーバーになります。</p></article>
         </div>
       </section>
@@ -51,16 +51,16 @@
         <div class="missions">
           <article class="mission"><span>CROSS</span><strong>交差回数</strong><p>HUDに表示された回数と同じ数だけ線を交差させます。多くても少なくてもクリアできません。</p></article>
           <article class="mission"><span>UNDO</span><strong>戻れる回数</strong><p>後半はUNDOに制限があります。最終区間では一手しか戻せません。</p></article>
-          <article class="mission"><span>PHASE LOCK</span><strong>正しい選択肢だけ接続</strong><p>PC・スマホ共通で、現在点の太い円弧と同じ位置に円弧がある正しい選択肢だけがつながります。位置が違う点は、線を合わせてCONNECTを押しても接続されません。正解点は光りません。</p></article>
+          <article class="mission"><span>PHASE LOCK</span><strong>正しい選択肢だけ接続</strong><p>PC・スマホ共通で、現在点の太い円弧と同じ位置に円弧がある正しい選択肢だけがつながります。位置が違う点へ線を引いて離しても接続されません。正解点は光りません。</p></article>
         </div>
       </section>
 
       <section>
         <div class="section-head"><h2>SPECIAL NODE</h2><p>特殊ノード</p></div>
         <div class="nodes">
-          <article class="node direction"><i><b>↻</b></i><h3>DIRECTION GATE</h3><p>↻は右回転中、↺は左回転中だけ接続できます。</p></article>
-          <article class="node reverse"><i><b>R</b></i><h3>REVERSE</h3><p>回転方向を反転し、反対向きの方向ゲートを開きます。</p></article>
-          <article class="node boost"><i><b>B</b></i><h3>BOOST</h3><p>接続後、回転速度が上昇します。</p></article>
+          <article class="node direction"><i><b>↻</b></i><h3>DIRECTION GATE</h3><p>現在のフローが↻なら↻、↺なら↺の点だけ接続できます。</p></article>
+          <article class="node reverse"><i><b>R</b></i><h3>REVERSE</h3><p>フロー方向を反転し、反対向きの方向ゲートを開きます。</p></article>
+          <article class="node boost"><i><b>B</b></i><h3>BOOST</h3><p>接続後、次の点へ線が吸着する範囲が広がります。</p></article>
           <article class="node pulse"><i><b>P</b></i><h3>PULSE</h3><p>リングが光っている瞬間だけ接続できます。</p></article>
           <article class="node warp"><i><b>W</b></i><h3>WARP</h3><p>ワープ入口。接続するとEへ移動します。</p></article>
           <article class="node exit"><i><b>E</b></i><h3>EXIT</h3><p>ワープ出口。直接接続することはできません。</p></article>
