@@ -3,85 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#062b1b">
-  <meta name="description" content="第68回聖光祭の展示企画紹介。">
-  <title>BOOTH | 68th SEIKO FESTA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="booth.css?v=germinal-signal-1">
+  <meta name="theme-color" content="#041a14">
+  <meta name="description" content="第68回聖光祭「FRONTIER」の展示企画紹介。">
+  <title>BOOTH | FRONTIER · 68th SEIKO FESTA</title>
+  <link rel="stylesheet" href="booth.css?v=frontier-art-1">
   <script src="site-data.js"></script>
 </head>
-<body class="signal-theme detail-page">
+<body class="frontier detail-page">
   <header class="detail-header">
-    <a href="index.html#booths"><span>←</span> BOOTH GUIDE</a>
-    <a class="detail-brand" href="index.html"><b>68</b><span>SEIKO FESTA<small>萌芽</small></span></a>
-    <a id="header-map-link" href="map.html">MAP <span>↗</span></a>
+    <a id="booth-directory" href="booths.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>展示一覧</a>
+    <a class="detail-brand" href="index.html" aria-label="第68回聖光祭 FRONTIER ホーム">
+      <svg viewBox="0 0 50 36" aria-hidden="true"><path fill="#b9f491" d="M14 2H50L46 10H10Z"/><path fill="#68dda4" d="M9 14H36L32 22H5Z"/><path fill="#30b585" d="M4 26H15L11 34H0Z"/></svg>
+      <span>SEIKO FESTA <sup>68th</sup></span>
+    </a>
+    <a id="header-map-link" href="map.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6 3V5"/></svg>マップ</a>
   </header>
 
   <main id="booth-detail">
     <section class="detail-hero">
-      <div class="detail-number" id="detail-number">00</div>
       <div class="detail-copy">
-        <p class="kicker">EXHIBITION / <span id="detail-floor">--</span></p>
+        <p class="kicker">FRONTIER <i></i> BOOTH <span id="detail-index"></span></p>
         <h1 id="detail-title">展示情報を読み込んでいます</h1>
-        <p class="catchcopy" id="detail-catchcopy">PLEASE WAIT.</p>
+        <p class="catchcopy" id="detail-catchcopy"></p>
+        <p class="location"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><b id="detail-floor">--</b><span id="detail-place"></span></p>
       </div>
-      <div class="detail-art" aria-hidden="true"><div class="detail-logo-frame" id="detail-logo-frame" hidden><img class="detail-logo" id="detail-logo" alt="" decoding="async"></div><i></i><i></i><i></i></div>
+      <div class="detail-art" aria-hidden="true">
+        <div class="detail-pattern" id="detail-pattern"></div>
+        <div class="detail-logo-frame" id="detail-logo-frame" hidden><img class="detail-logo" id="detail-logo" alt="" decoding="async"></div>
+        <div class="detail-number" id="detail-number">00</div>
+      </div>
     </section>
 
     <section class="detail-content">
-      <div class="detail-label"><p>ABOUT THIS BOOTH</p><span id="detail-index">01 / 01</span></div>
+      <h2 class="detail-label"><span>ABOUT</span>展示紹介</h2>
       <div class="detail-description">
         <p id="detail-description"></p>
-        <dl><div><dt>FLOOR</dt><dd id="detail-floor-info">--</dd></div><div><dt>PLACE</dt><dd id="detail-place">--</dd></div></dl>
-        <a class="map-button" id="detail-map-link" href="map.html">マップで場所を見る <span>→</span></a>
+        <a class="map-button" id="detail-map-link" href="map.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6 3V5"/></svg>マップで場所を見る</a>
       </div>
     </section>
 
     <nav class="detail-navigation" aria-label="ほかの展示">
-      <a id="previous-booth" href="#"><small>PREVIOUS</small><b>← 前の展示</b></a>
-      <a id="next-booth" href="#"><small>NEXT</small><b>次の展示 →</b></a>
+      <a id="previous-booth" href="#"><small>前の展示</small><b></b></a>
+      <a id="next-booth" href="#"><small>次の展示</small><b></b></a>
     </nav>
   </main>
 
   <section class="not-found" id="not-found" hidden>
     <p>404 / BOOTH NOT FOUND</p>
     <h1>展示が見つかりませんでした。</h1>
-    <a href="index.html#booths">展示一覧へ戻る →</a>
+    <a class="map-button" href="booths.html">展示一覧へ戻る</a>
   </section>
 
   <script>
+    // Keep this inline generator identical in index.html, booth.html and admin.html.
+    // Only numbers derived from the seed are written into the SVG.
+    function patternHash(key) {
+      let hash = 2166136261;
+      for (const c of String(key)) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+      return hash >>> 0;
+    }
+
+    function boothPattern(key) {
+      let state = patternHash(key);
+      const kind = state % 8;
+      const pick = (a, b) => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return a + (b - a) * state / 4294967296;
+      };
+      const round = n => Math.round(n * 100) / 100;
+      const point = (r, a) => [round(r * Math.cos(a)), round(r * Math.sin(a))].join(' ');
+      const rotation = round(pick(-65, 65));
+      const direction = pick(0, 1) < .5 ? -1 : 1;
+      const count = Math.floor(pick(24, 39));
+      const twist = pick(27, 86);
+      const inner = pick(28, 50);
+      const width = round(pick(.84, 1.28));
+      const repeat = (n, draw) => Array.from({length:n}, (_,i) => draw(i / (n - 1), i)).join('');
+      const path = d => '<path d="' + d + '"/>';
+      let lines = '';
+      if (kind === 0 || kind === 7) {
+        // Rotating polygon contours.
+        const sides = kind === 7 ? 4 : Math.floor(pick(5, 9));
+        const polygon = 'M' + Array.from({length:sides}, (_,i) => point(108, 2*Math.PI*i/sides)).join('L') + 'Z';
+        lines = repeat(count, t => {
+          const scale = round((inner + (108 - inner)*t) / 108);
+          return `<path d="${polygon}" transform="rotate(${round(t*twist)}) scale(${scale})" stroke-width="${round(width/scale)}"/>`;
+        });
+      } else if (kind === 1 || kind === 3) {
+        // Offset contours and folded, rounded frames.
+        const drift = pick(12, 30);
+        lines = repeat(count, t => {
+          const r = round(inner + (103-inner)*t), x = round((1-t)*drift);
+          if (kind === 1) return `<ellipse cx="${x}" rx="${r}" ry="${round(r*(.72+t*.28))}" transform="rotate(${round(t*twist)})"/>`;
+          const h = round(.78*r);
+          return `<rect x="${-r}" y="${-h}" width="${round(2*r)}" height="${round(2*h)}" rx="${round(6+drift*t)}" transform="rotate(${round(t*twist)})"/>`;
+        });
+      } else if (kind === 2 || kind === 4) {
+        // Bent spokes and swept radial lines.
+        const bend = twist * Math.PI / 230;
+        const steps = count * 2;
+        const waves = Math.floor(pick(2, 6));
+        lines = repeat(steps, (_,i) => {
+          const a = 2*Math.PI*i/steps;
+          const r = 100 + 10*Math.sin(waves*a);
+          const start = 'M' + point(inner, a);
+          return path(start + (kind === 4
+            ? 'L' + point(74,a+bend*.68) + 'L' + point(r,a+bend*.54)
+            : 'Q' + point(80,a) + ' ' + point(r,a+bend)));
+        });
+      } else if (kind === 5) {
+        // A fan of tilted orbits.
+        const sweep = pick(104, 166);
+        lines = repeat(count, t => `<ellipse rx="106" ry="${round(inner+12+22*t)}" transform="rotate(${round(t*sweep)})"/>`);
+      } else {
+        // Alternating arcs with two staggered breaks.
+        const gap = pick(.12, .5);
+        lines = repeat(count, t => {
+          const r = round(inner + (107-inner)*t), a = t*twist*Math.PI/180;
+          return repeat(2, side => {
+            const from = a + side*Math.PI;
+            return path('M'+point(r,from)+'A'+r+' '+r+' 0 0 1 '+point(r,from+Math.PI-gap));
+          });
+        });
+      }
+      return `<svg class="booth-pattern" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="${width}"><g transform="rotate(${rotation}) scale(${direction} 1)">${lines}</g></svg>`;
+    }
+
     const booths = Array.isArray(window.SITE_DATA?.booths) ? window.SITE_DATA.booths : [];
     const id = new URLSearchParams(location.search).get("id");
     const index = booths.findIndex(booth => booth.id === id);
     const booth = booths[index];
+    const directoryLink = document.querySelector('#booth-directory');
+    if (booth) directoryLink.href = 'booths.html#' + encodeURIComponent(booth.id);
+    // Restore the filtered view only when this tab actually came from the directory.
+    if (document.referrer && history.length > 1) {
+      const prior = new URL(document.referrer);
+      const directory = new URL('booths.html', location.href);
+      if (prior.origin === directory.origin && prior.pathname === directory.pathname) {
+        directoryLink.addEventListener('click', event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          history.back();
+        });
+      }
+    }
     const validColor = value => /^#[0-9a-f]{6}$/i.test(value || "") ? value : "#ff5a1f";
     const safeImage = value => /^(data:image\/(?:png|jpeg|webp|avif|gif|svg\+xml);base64,|https?:\/\/|(?:\.\.?\/)?[^<>"']+\.(?:png|jpe?g|webp|avif|gif|svg)(?:\?[^<>"']*)?$)/i.test(value || '') ? value : '';
 
     if (!booth) {
       document.querySelector("#booth-detail").hidden = true;
       document.querySelector("#not-found").hidden = false;
-      document.title = "展示が見つかりません | 68th SEIKO FESTA";
+      document.title = "展示が見つかりません | FRONTIER · 68th SEIKO FESTA";
     } else {
       const color = validColor(booth.color);
+      document.querySelector("#detail-pattern").innerHTML = boothPattern(booth.patternSeed ?? booth.id);
       document.documentElement.style.setProperty("--booth-color", color);
-      document.title = `${booth.title} | 68th SEIKO FESTA`;
+      document.title = `${booth.title} | FRONTIER · 68th SEIKO FESTA`;
       document.querySelector('meta[name="description"]').content = booth.description;
       document.querySelector("#detail-number").textContent = String(index + 1).padStart(2, "0");
       document.querySelector("#detail-index").textContent = `${String(index + 1).padStart(2, "0")} / ${String(booths.length).padStart(2, "0")}`;
       document.querySelector("#detail-floor").textContent = booth.floor;
-      document.querySelector("#detail-floor-info").textContent = booth.floor;
       document.querySelector("#detail-title").textContent = booth.title;
-      document.querySelector("#detail-catchcopy").textContent = booth.catchcopy || "DISCOVER MORE.";
+      document.querySelector("#detail-catchcopy").textContent = booth.catchcopy || "";
       document.querySelector("#detail-description").textContent = booth.detail || booth.description;
       document.querySelector("#detail-place").textContent = booth.place;
       const logo = safeImage(booth.logo);
       if (logo) {
         const logoImage = document.querySelector('#detail-logo');
-        logoImage.src = logo;
+        logoImage.addEventListener("error", () => { document.querySelector("#detail-logo-frame").hidden = true; });
         logoImage.alt = `${booth.title}のロゴ`;
         document.querySelector('#detail-logo-frame').hidden = false;
+        logoImage.src = logo;
       }
 
       const mapURL = `map.html?booth=${encodeURIComponent(booth.id)}`;
@@ -91,9 +183,10 @@
       const previous = booths[(index - 1 + booths.length) % booths.length];
       const next = booths[(index + 1) % booths.length];
       document.querySelector("#previous-booth").href = `booth.html?id=${encodeURIComponent(previous.id)}`;
-      document.querySelector("#previous-booth b").textContent = `← ${previous.title}`;
+      document.querySelector("#previous-booth b").textContent = previous.title;
       document.querySelector("#next-booth").href = `booth.html?id=${encodeURIComponent(next.id)}`;
-      document.querySelector("#next-booth b").textContent = `${next.title} →`;
+      document.querySelector("#next-booth b").textContent = next.title;
+      document.querySelector(".detail-navigation").hidden = booths.length < 2;
     }
   </script>
 </body>

@@ -2,153 +2,335 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="第68回聖光祭の公式案内サイト。企画、校内マップ、タイムテーブルをひとつに。">
-  <meta name="theme-color" content="#062b1b">
-  <title>68th SEIKO FESTA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=germinal-signal-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="第68回聖光祭「FRONTIER」。聖光学院中学校高等学校の文化祭のお知らせ、展示企画、校内マップ、ステージの時間割とアクセス。">
+  <meta name="theme-color" content="#041a14">
+  <title>第68回 聖光祭「FRONTIER」 | SEIKO FESTA</title>
+  <link rel="stylesheet" href="style.css?v=frontier-home-3">
   <script src="site-data.js"></script>
 </head>
-<body class="signal-theme">
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="frontier-mark" viewBox="0 0 50 36">
+      <path fill="#b9f491" d="M14 2H50L46 10H10Z"/><path fill="#68dda4" d="M9 14H36L32 22H5Z"/><path fill="#30b585" d="M4 26H15L11 34H0Z"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4.1 2.3 5 6l1 5.1c.7 3.6-2.4 4.7-4.3 2.8L15 16H9l-2.7 2.9C4.4 20.8 1.3 19.7 2 16l1-5C3.9 7.3 5 5 8 5Z"/><path d="M6 10.8h4m-2-2v4m7-1.1h.2m2.2-2.3h.2" stroke-width="2"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+  <a href="#booths" class="skip">企画検索へ移動</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="聖光祭 ホーム">
-      <span class="brand-mark">68</span><span><b>SEIKO FESTA</b><small>APR 25–26, 2027</small></span>
-    </a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="メニューを開く"><span></span><span></span></button>
-    <nav id="main-nav" aria-label="メインナビゲーション">
-      <a class="active" href="#home">Home</a><a href="#news">News</a><a href="#booths">Booths</a><a href="map.html">Map</a><a href="#schedule">Schedule</a>
-    </nav>
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="第68回 聖光祭 ホーム"><svg aria-hidden="true"><use href="#frontier-mark"/></svg><span>SEIKO FESTA</span><sup>68th</sup></a>
+      <nav id="main-nav" aria-label="メインメニュー">
+        <a class="active" href="#home">Home<span>ホーム</span></a>
+        <a href="#news">News<span>お知らせ</span></a>
+        <a href="#booths">Booths<span>展示企画</span></a>
+        <a href="map.html">Map<span>校内マップ</span></a>
+        <a href="#schedule">Schedule<span>タイムテーブル</span></a>
+        <a class="nav-game" href="game.html">Game<span>ミニゲーム</span></a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="メニューを開く"><span></span><span></span></button>
+    </div>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-orbit hoga-sculpture" aria-hidden="true">
-        <div class="sculpture-fins">
-          <i style="--fin:0"></i><i style="--fin:1"></i><i style="--fin:2"></i>
-          <i style="--fin:3"></i><i style="--fin:4"></i><i style="--fin:5"></i><i style="--fin:6"></i>
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="festival-name">第68回 聖光祭</p>
+            <h1 id="hero-heading">
+              <span id="home-wordmark">FRONTIER</span>
+              <img id="home-logo" alt="FRONTIER" hidden>
+            </h1>
+            <div class="festival-date" id="festival-date">2027.04.25 <b>SUN</b><i></i>04.26 <b>MON</b></div>
+          </div>
+          <div class="hero-media">
+            <div class="hero-sculpture" id="hero-sculpture" aria-hidden="true">
+              <svg viewBox="-340 -270 680 540" fill="none" focusable="false">
+                <defs>
+                  <linearGradient id="ribbon-shine" x1="0" y1="0" x2=".87" y2="1">
+                    <stop stop-color="#e3ffc3"/><stop offset=".33" stop-color="#97f1b2"/>
+                    <stop offset=".73" stop-color="#2ccfa2"/><stop offset="1" stop-color="#067c5d"/>
+                  </linearGradient>
+                </defs>
+                <g id="ribbon-lines" stroke="url(#ribbon-shine)" stroke-width="1.1"></g>
+              </svg>
+            </div>
+            <video id="slogan-video" controls playsinline preload="metadata" aria-label="聖光祭 スローガン動画" hidden></video>
+          </div>
         </div>
-        <div class="sculpture-glint"></div>
-      </div>
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><i></i> 2027.04.25 SUN — 26 MON</p>
-        <h1 class="hoga-logo hoga-writing" aria-label="萌芽">
-          <svg class="hoga-lettering" viewBox="0 0 420 225" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="hoga-ink-gradient" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#efffc6"/>
-                <stop offset=".55" stop-color="#b7e44a"/>
-                <stop offset="1" stop-color="#f4df35"/>
-              </linearGradient>
-            </defs>
-            <g class="hoga-glyph hoga-glyph-first">
-              <text class="hoga-ink" x="8" y="184" textLength="194" lengthAdjust="spacingAndGlyphs">萌</text>
-              <text class="hoga-outline" x="8" y="184" textLength="194" lengthAdjust="spacingAndGlyphs">萌</text>
-            </g>
-            <g class="hoga-glyph hoga-glyph-second">
-              <text class="hoga-ink" x="213" y="195" textLength="194" lengthAdjust="spacingAndGlyphs">芽</text>
-              <text class="hoga-outline" x="213" y="195" textLength="194" lengthAdjust="spacingAndGlyphs">芽</text>
-            </g>
-          </svg>
-          <small aria-hidden="true">HŌGA / SEIKO FESTA 68</small>
-        </h1>
-        <p class="lead">小さな芽が、未来をひらく。<br>第68回 聖光祭、ここから始まる。</p>
-        <div class="hero-actions"><a class="btn primary" href="#booths">企画を探す <b>↗</b></a><a class="btn ghost" href="map.html">全画面マップを見る</a><a class="btn ghost" href="game.html">ミニゲームで遊ぶ</a></div>
-      </div>
-      <div class="countdown-card reveal" aria-label="開催までのカウントダウン">
-        <p id="countdown-label">COUNTDOWN</p>
-        <div id="countdown">
-          <span class="countdown-unit" data-unit="day"><i class="clock-scale">30 DAYS / TURN</i><i class="clock-face"><i class="clock-hand"></i></i><strong>--</strong><small>DAY</small></span>
-          <span class="countdown-unit" data-unit="hour"><i class="clock-scale">24 HOURS / TURN</i><i class="clock-face"><i class="clock-hand"></i></i><strong>--</strong><small>HOUR</small></span>
-          <span class="countdown-unit" data-unit="minute"><i class="clock-scale">60 MIN / TURN</i><i class="clock-face"><i class="clock-hand"></i></i><strong>--</strong><small>MINUTES</small></span>
-          <span class="countdown-unit" data-unit="second"><i class="clock-scale">60 SEC / TURN</i><i class="clock-face"><i class="clock-hand"></i></i><strong>--.-</strong><small>SECONDS</small></span>
+        <div class="hero-base">
+          <div class="countdown-card">
+            <p id="countdown-label"><span>COUNTDOWN</span></p>
+            <div id="countdown" role="timer" aria-label="開催までの残り時間">
+              <span class="countdown-unit"><strong>–</strong><small><i class="dial" title="1周 30日" aria-hidden="true"></i>DAYS</small></span>
+              <span class="countdown-unit"><strong>–</strong><small><i class="dial" title="1周 24時間" aria-hidden="true"></i>HOURS</small></span>
+              <span class="countdown-unit"><strong>–</strong><small><i class="dial" title="1周 60分" aria-hidden="true"></i>MINUTES</small></span>
+              <span class="countdown-unit"><strong>–</strong><small><i class="dial" title="1周 60秒" aria-hidden="true"></i>SECONDS</small></span>
+            </div>
+            <p id="countdown-ended" role="status" hidden></p>
+          </div>
+          <a class="game-link" href="game.html"><svg class="icon" aria-hidden="true"><use href="#pad"/></svg>ミニゲーム<svg class="icon diagonal" aria-hidden="true"><use href="#diagonal"/></svg></a>
         </div>
-        <p class="countdown-ended" id="countdown-ended" role="status" hidden>聖光祭は閉幕しました</p>
       </div>
     </section>
 
     <section class="section news-section" id="news">
-      <svg class="news-boundary" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#f2f8e9" d="M0 105 L430 105 L760 24 L1050 112 L1440 58 V180 H0 Z"/>
-      </svg>
-      <header class="section-head reveal"><div><p class="eyebrow">LATEST UPDATE</p><h2>NEWS</h2></div><p>聖光祭の最新情報を<br>お知らせします。</p></header>
-      <div class="news-list reveal" id="news-list"></div>
-    </section>
-
-    <section class="section dark" id="booths">
-      <header class="section-head reveal"><div><p class="eyebrow">FIND YOUR FAVORITE</p><h2>BOOTH<br>GUIDE</h2></div><p>気になる企画を、場所やキーワードから検索</p></header>
-      <div class="finder reveal">
-        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="企画名・キーワードで検索" aria-label="企画を検索"></label>
-        <div class="filters" aria-label="階を選択"><button class="active" data-floor="all">ALL</button><button data-floor="1F">1F</button><button data-floor="2F">2F</button><button data-floor="3F">3F</button><button data-floor="4F">4F</button></div>
+      <div class="wrap news-layout">
+        <header class="section-head reveal"><p>お知らせ</p><h2>News</h2></header>
+        <div class="news-list reveal" id="news-list"></div>
       </div>
-      <div class="booth-carousel-head reveal"><p><span id="booth-total">00</span> BOOTHS</p><div><button type="button" id="booth-prev" aria-label="前の展示">←</button><button type="button" id="booth-next" aria-label="次の展示">→</button></div></div>
-      <div class="booth-carousel"><div class="booth-grid" id="booth-grid"></div></div>
-      <p class="empty" hidden>条件に合う企画は見つかりませんでした。</p>
     </section>
 
-    <section class="section schedule-section" id="schedule">
-      <header class="section-head reveal"><div><p class="eyebrow">PLAN YOUR DAY</p><h2>SCHEDULE</h2></div><p>見たいステージを選んで、<br>あなただけの一日を。</p></header>
-      <div class="day-tabs reveal"><button class="active" data-day="day1" aria-pressed="true">DAY 1 <b>04.25</b></button><button data-day="day2" aria-pressed="false">DAY 2 <b>04.26</b></button></div>
-      <div class="timeline reveal" id="timeline"></div>
+    <section class="section" id="booths">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <div><p>展示企画</p><h2>Booths</h2></div>
+          <a class="booth-index-link" href="booths.html"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>BOOTH一覧<svg class="icon diagonal" aria-hidden="true"><use href="#diagonal"/></svg></a>
+        </header>
+        <p class="section-intro">気になる企画を、場所やキーワードから検索</p>
+        <div class="finder reveal">
+          <label class="search"><svg class="icon" aria-hidden="true"><use href="#magnify"/></svg><input id="search" type="search" placeholder="企画名・場所・キーワード" aria-label="企画を検索"></label>
+          <div class="filters" role="group" aria-label="階を選択"><button class="active" data-floor="all" aria-pressed="true">すべて</button><button data-floor="1F" aria-pressed="false">1F</button><button data-floor="2F" aria-pressed="false">2F</button><button data-floor="3F" aria-pressed="false">3F</button><button data-floor="4F" aria-pressed="false">4F</button></div>
+        </div>
+        <div class="booth-carousel-head"><p role="status"><span id="booth-total"></span> 件の企画</p><div class="carousel-buttons"><button type="button" id="booth-prev" aria-label="前の展示"><svg class="icon"><use href="#chevron"/></svg></button><button type="button" id="booth-next" aria-label="次の展示"><svg class="icon"><use href="#chevron"/></svg></button></div></div>
+        <div class="booth-grid" id="booth-grid" tabindex="0" role="region" aria-label="展示企画一覧"></div>
+        <div class="empty" hidden><p>条件に合う企画は見つかりませんでした。</p></div>
+      </div>
     </section>
+
+    <section class="section" id="schedule">
+      <div class="wrap">
+        <header class="section-head reveal"><p>タイムテーブル</p><h2>Schedule</h2></header>
+        <div class="schedule-bar reveal">
+          <div class="day-tabs" role="group" aria-label="開催日"><button data-day="day1" aria-pressed="true">Day 1 <b>4.25</b></button><button data-day="day2" aria-pressed="false">Day 2 <b>4.26</b></button></div>
+          <div class="view-tabs" role="group" aria-label="表示形式"><button data-view="table" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>時間割</button><button data-view="list" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>一覧</button></div>
+        </div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
   </main>
-  <footer class="site-footer reveal">
-    <div class="footer-main">
-      <div class="footer-identity">
-        <div class="brand"><span class="brand-mark">68</span><span><b>SEIKO FESTA</b><small>萌芽</small></span></div>
-        <p>2027.04.25 SUN. — 26 MON.</p>
-        <strong>聖光学院中学校高等学校<br>第68回聖光祭</strong>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-identity">
+          <a href="#home" class="footer-brand" aria-label="第68回聖光祭 ホーム"><span>68</span><b>SEIKO FESTA<small>FRONTIER</small></b></a>
+          <div id="festival-hours"></div>
+          <strong>聖光学院中学校高等学校<br>第68回聖光祭</strong>
+        </div>
+        <nav class="footer-column" aria-label="フッターナビゲーション">
+          <p>— Navigation —</p>
+          <a href="#home"><span>01</span> HOME</a><a href="#news"><span>02</span> NEWS</a><a href="#booths"><span>03</span> BOOTHS</a><a href="map.html"><span>04</span> MAP</a><a href="#schedule"><span>05</span> SCHEDULE</a>
+        </nav>
+        <div class="footer-column footer-status" id="access">
+          <p>— Status —</p>
+          <div><small>Venue</small><b>〒231-0837<br>横浜市中区滝之上100番地</b><span>聖光学院中学校高等学校</span>
+            <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=聖光学院中学校高等学校+横浜市中区滝之上100番地" target="_blank" rel="noopener noreferrer">Google マップで開く</a>
+          </div>
+          <div><small>Access</small><b>JR京浜東北線「山手駅」より 徒歩8分</b><b>JR京浜東北線「根岸駅」より 徒歩18分</b></div>
+        </div>
+        <div class="footer-column footer-sns"><p>— SNS —</p>
+          <a href="https://x.com/seikofesta_67th" target="_blank" rel="noopener noreferrer"><span><img src="icon-x.svg" alt=""></span> X</a>
+          <a href="https://www.instagram.com/67thseikofes" target="_blank" rel="noopener noreferrer"><span><img src="icon-instagram.svg" alt=""></span> INSTAGRAM</a>
+          <a href="https://www.tiktok.com/@seikofes67" target="_blank" rel="noopener noreferrer"><span><img src="icon-tiktok.svg" alt=""></span> TIKTOK</a>
+          <a href="https://www.youtube.com/@SeikoFesta" target="_blank" rel="noopener noreferrer"><span><img src="icon-youtube.svg" alt=""></span> YOUTUBE</a>
+        </div>
       </div>
-      <nav class="footer-column" aria-label="フッターナビゲーション">
-        <p>— NAVIGATION —</p>
-        <a href="#home"><span>01</span> HOME</a><a href="#news"><span>02</span> NEWS</a><a href="#booths"><span>03</span> BOOTHS</a><a href="map.html"><span>04</span> MAP</a><a href="#schedule"><span>05</span> SCHEDULE</a>
-      </nav>
-      <div class="footer-column footer-status">
-        <p>— STATUS —</p>
-        <div><small>VENUE</small><b>〒231-0837<br>横浜市中区滝之上100番地</b><span>聖光学院中学校高等学校</span></div>
-        <div><small>ACCESS</small><b>JR京浜東北線「山手駅」より 徒歩8分</b><b>JR京浜東北線「根岸駅」より 徒歩18分</b></div>
-      </div>
-      <div class="footer-column footer-sns">
-        <p>— SNS —</p>
-        <a href="https://x.com/seikofesta_67th" target="_blank" rel="noopener noreferrer"><span><img src="icon-x.svg" alt=""></span> X <i>↗</i></a>
-        <a href="https://www.instagram.com/67thseikofes" target="_blank" rel="noopener noreferrer"><span><img src="icon-instagram.svg" alt=""></span> INSTAGRAM <i>↗</i></a>
-        <a href="https://www.tiktok.com/@seikofes67" target="_blank" rel="noopener noreferrer"><span><img src="icon-tiktok.svg" alt=""></span> TIKTOK <i>↗</i></a>
-        <a href="https://www.youtube.com/@SeikoFesta" target="_blank" rel="noopener noreferrer"><span><img src="icon-youtube.svg" alt=""></span> YOUTUBE <i>↗</i></a>
-      </div>
+      <p class="footer-bottom">© 2027 SEIKO FESTA EXECUTIVE COMMITTEE</p>
     </div>
-    <div class="footer-bottom"><p>© 2027 SEIKO FESTA EXECUTIVE COMMITTEE</p></div>
   </footer>
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="ページ上部へ戻る"><span>↑</span><small>TOP</small></button>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="ページ上部へ戻る"><svg class="icon"><use href="#chevron"/></svg></button>
   <script>
-    if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
-    const siteData = window.SITE_DATA;
-    const escapeHTML = value => String(value).replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
+    const siteData = window.SITE_DATA || { news: [], booths: [], schedule: {}, settings: {} };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = reduceMotion ? 'instant' : 'smooth';
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+    const escapeHTML = value => String(value ?? '').replace(/[&<>'"]/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[character]));
     const validColor = value => /^#[0-9a-f]{6}$/i.test(value || '') ? value : '#ff5a1f';
-    const shadeColor = (hex, amount) => '#' + [1,3,5].map(index => Math.max(0, Math.min(255, parseInt(hex.slice(index,index+2),16) + amount)).toString(16).padStart(2,'0')).join('');
-    const textColor = hex => { const value = validColor(hex); const r=parseInt(value.slice(1,3),16),g=parseInt(value.slice(3,5),16),b=parseInt(value.slice(5,7),16); return (r*299+g*587+b*114)/1000 > 155 ? '#07111f' : '#ffffff'; };
     const safeImage = value => /^(data:image\/(?:png|jpeg|webp|avif|gif|svg\+xml);base64,|https?:\/\/|(?:\.\.?\/)?[^<>"']+\.(?:png|jpe?g|webp|avif|gif|svg)(?:\?[^<>"']*)?$)/i.test(value || '') ? value : '';
+    function inkFor(color) {
+      const [r,g,b] = [1,3,5].map(offset => parseInt(color.slice(offset,offset+2),16)/255)
+        .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
+      return .2126*r+.7152*g+.0722*b > .18 ? '#02110d' : '#fff';
+    }
+    $('#news-list').innerHTML = siteData.news.map(item => `
+      <article><time datetime="${escapeHTML(item.date)}">${escapeHTML(item.date).replaceAll('-', '.')}</time><span class="tag">${escapeHTML(item.tag)}</span><h3>${escapeHTML(item.title)}</h3></article>
+    `).join('') || '<p>現在、お知らせはありません。</p>';
 
-    document.querySelector('#news-list').innerHTML = siteData.news.map(item => `
-      <article><time>${escapeHTML(item.date.replaceAll('-', '.'))}</time><span class="tag">${escapeHTML(item.tag)}</span><b>${escapeHTML(item.title)}</b></article>
-    `).join('');
+    // Keep this inline generator identical in index.html, booth.html and admin.html.
+    // Only numbers derived from the seed are written into the SVG.
+    function patternHash(key) {
+      let hash = 2166136261;
+      for (const c of String(key)) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+      return hash >>> 0;
+    }
 
-    document.querySelector('#booth-grid').innerHTML = siteData.booths.map((item, index) => {
-      const logo = safeImage(item.logo);
+    function boothPattern(key) {
+      let state = patternHash(key);
+      const kind = state % 8;
+      const pick = (a, b) => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return a + (b - a) * state / 4294967296;
+      };
+      const round = n => Math.round(n * 100) / 100;
+      const point = (r, a) => [round(r * Math.cos(a)), round(r * Math.sin(a))].join(' ');
+      const rotation = round(pick(-65, 65));
+      const direction = pick(0, 1) < .5 ? -1 : 1;
+      const count = Math.floor(pick(24, 39));
+      const twist = pick(27, 86);
+      const inner = pick(28, 50);
+      const width = round(pick(.84, 1.28));
+      const repeat = (n, draw) => Array.from({length:n}, (_,i) => draw(i / (n - 1), i)).join('');
+      const path = d => '<path d="' + d + '"/>';
+      let lines = '';
+      if (kind === 0 || kind === 7) {
+        // Rotating polygon contours.
+        const sides = kind === 7 ? 4 : Math.floor(pick(5, 9));
+        const polygon = 'M' + Array.from({length:sides}, (_,i) => point(108, 2*Math.PI*i/sides)).join('L') + 'Z';
+        lines = repeat(count, t => {
+          const scale = round((inner + (108 - inner)*t) / 108);
+          return `<path d="${polygon}" transform="rotate(${round(t*twist)}) scale(${scale})" stroke-width="${round(width/scale)}"/>`;
+        });
+      } else if (kind === 1 || kind === 3) {
+        // Offset contours and folded, rounded frames.
+        const drift = pick(12, 30);
+        lines = repeat(count, t => {
+          const r = round(inner + (103-inner)*t), x = round((1-t)*drift);
+          if (kind === 1) return `<ellipse cx="${x}" rx="${r}" ry="${round(r*(.72+t*.28))}" transform="rotate(${round(t*twist)})"/>`;
+          const h = round(.78*r);
+          return `<rect x="${-r}" y="${-h}" width="${round(2*r)}" height="${round(2*h)}" rx="${round(6+drift*t)}" transform="rotate(${round(t*twist)})"/>`;
+        });
+      } else if (kind === 2 || kind === 4) {
+        // Bent spokes and swept radial lines.
+        const bend = twist * Math.PI / 230;
+        const steps = count * 2;
+        const waves = Math.floor(pick(2, 6));
+        lines = repeat(steps, (_,i) => {
+          const a = 2*Math.PI*i/steps;
+          const r = 100 + 10*Math.sin(waves*a);
+          const start = 'M' + point(inner, a);
+          return path(start + (kind === 4
+            ? 'L' + point(74,a+bend*.68) + 'L' + point(r,a+bend*.54)
+            : 'Q' + point(80,a) + ' ' + point(r,a+bend)));
+        });
+      } else if (kind === 5) {
+        // A fan of tilted orbits.
+        const sweep = pick(104, 166);
+        lines = repeat(count, t => `<ellipse rx="106" ry="${round(inner+12+22*t)}" transform="rotate(${round(t*sweep)})"/>`);
+      } else {
+        // Alternating arcs with two staggered breaks.
+        const gap = pick(.12, .5);
+        lines = repeat(count, t => {
+          const r = round(inner + (107-inner)*t), a = t*twist*Math.PI/180;
+          return repeat(2, side => {
+            const from = a + side*Math.PI;
+            return path('M'+point(r,from)+'A'+r+' '+r+' 0 0 1 '+point(r,from+Math.PI-gap));
+          });
+        });
+      }
+      return `<svg class="booth-pattern" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="${width}"><g transform="rotate(${rotation}) scale(${direction} 1)">${lines}</g></svg>`;
+    }
+
+    $('#booth-grid').innerHTML = siteData.booths.map(item => {
+      const logo = safeImage(item.logo), color = validColor(item.color);
+      const keywords = [item.title,item.catchcopy,item.description,item.floor,item.place,item.keywords].join(' ').normalize('NFKC').toLowerCase();
       return `
-      <article id="${escapeHTML(item.id)}" data-floor="${escapeHTML(item.floor)}" data-search="${escapeHTML([item.title,item.description,item.place,item.keywords].join(' '))}">
-        <div class="card-art" style="background:linear-gradient(145deg,${validColor(item.color)},${shadeColor(validColor(item.color),-45)});color:${textColor(item.color)}"><span>${String(index + 1).padStart(2, '0')}</span><b>${escapeHTML(item.catchcopy).replaceAll(' ', '<br>')}</b></div>
-        <div class="card-body"><div class="card-body-main"><div class="booth-card-copy"><p><span>${escapeHTML(item.floor)}</span> ${escapeHTML(item.place)}</p><h3>${escapeHTML(item.title)}</h3><small>${escapeHTML(item.description)}</small></div>${logo ? `<div class="booth-card-logo"><img src="${escapeHTML(logo)}" alt="${escapeHTML(item.title)}のロゴ" loading="lazy" decoding="async"></div>` : ''}</div><a href="booth.html?id=${encodeURIComponent(item.id)}">詳しく見る →</a></div>
-      </article>
-    `}).join('');
+      <article id="${escapeHTML(item.id)}" data-floor="${escapeHTML(item.floor)}" data-search="${escapeHTML(keywords)}" style="--accent:${color};--text:${inkFor(color)}">
+        <a class="booth-card" href="booth.html?id=${encodeURIComponent(item.id)}">
+          <div class="card-art">${boothPattern(item.patternSeed ?? item.id)}<b>${escapeHTML(item.catchcopy || item.title)}</b></div>
+          <div class="card-body">
+            <div class="card-body-main">
+              <div><p><span>${escapeHTML(item.floor)}</span>${escapeHTML(item.place)}</p><h3>${escapeHTML(item.title)}</h3></div>
+              ${logo ? `<img class="booth-card-logo" src="${escapeHTML(logo)}" alt="" loading="lazy" decoding="async">` : ''}
+            </div>
+            <p>${escapeHTML(item.description)}</p>
+            <span class="details">詳しく見る<svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></span>
+          </div>
+        </a>
+      </article>`;
+    }).join('');
 
-    function festivalState(settings, now = Date.now()) {
-      const day1Start = new Date(settings?.day1Start || settings?.countdownAt || '2027-04-25T09:00').getTime();
-      const day1End = new Date(settings?.day1End || '2027-04-25T16:00').getTime();
-      const day2Start = new Date(settings?.day2Start || '2027-04-26T09:00').getTime();
-      const day2End = new Date(settings?.day2End || '2027-04-26T16:00').getTime();
+    // The admin form stores Japan-local date and time, including for overseas visitors.
+    function japanTime(value) {
+      const raw = String(value);
+      return Date.parse(/(Z|[+-]\d\d:?\d\d)$/i.test(raw) ? raw : raw + '+09:00');
+    }
+    const settings = siteData.settings;
+    // Project a closed loop of rings, drawing the far side first.
+    function drawSculpture() {
+      const circle = Math.PI * 2;
+      const curve = t => {
+        const r = 150 + 57*Math.cos(3*t);
+        const angle = 2*t - .36;
+        const x = r*Math.cos(angle), y = r*Math.sin(angle), z = 85*Math.sin(3*t);
+        return [x*1.14, .955*y - .295*z, .295*y + .955*z];
+      };
+      const rings = Array.from({length:220}, (_,i) => {
+        const t = circle*i/220;
+        const [x,y,z] = curve(t);
+        const [nx,ny,nz] = curve(t+.002);
+        const angle = Math.atan2(ny-y, nx-x) * 180/Math.PI;
+        const slope = Math.abs(nz-z)/Math.hypot(nx-x, ny-y, nz-z);
+        const radius = 48 + 11*Math.sin(3*t+.75);
+        const light = (z+145)/290;
+        const stroke = 0.57 + light * .95;
+        return {z, svg:`<ellipse transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${angle.toFixed(2)})" rx="${Math.max(1,radius*slope).toFixed(2)}" ry="${radius.toFixed(2)}" fill="#063425" fill-opacity=".25" stroke-width="${stroke.toFixed(2)}" opacity="${(.32+.66*light).toFixed(2)}"/>`};
+      });
+      $('#ribbon-lines').innerHTML = rings.sort((a,b)=>a.z-b.z).map(ring=>ring.svg).join('');
+    }
+    drawSculpture();
+
+    // Optional files are selected in 管理画面 → HOME素材.
+    const logoFile = String(settings?.homeLogo || '').trim();
+    const movieFile = String(settings?.sloganVideo || '').trim();
+    const logoPath = /^(?:\.\/)?(?:[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\/)*[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\.(?:svg|png|jpe?g|webp|avif|gif)$/iu;
+    const moviePath = /^(?:\.\/)?(?:[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\/)*[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\.(?:mp4|webm)$/iu;
+    if (logoPath.test(logoFile)) {
+      const logo = $('#home-logo');
+      logo.addEventListener('load', () => {
+        $('#home-wordmark').hidden = true;
+        logo.hidden = false;
+      });
+      logo.src = logoFile;
+    }
+    if (moviePath.test(movieFile)) {
+      const movie = $('#slogan-video');
+      const sculpture = $('#hero-sculpture');
+      // Some mobile browsers wait for a tap before loading metadata.
+      sculpture.hidden = true;
+      movie.hidden = false;
+      movie.addEventListener('error', () => {
+        sculpture.hidden = false;
+        movie.hidden = true;
+      });
+      movie.src = movieFile;
+    }
+
+    const dates = [
+      settings?.day1Start || settings?.countdownAt || '2027-04-25T09:00',
+      settings?.day1End || '2027-04-25T16:00',
+      settings?.day2Start || '2027-04-26T09:00',
+      settings?.day2End || '2027-04-26T16:00'
+    ].map(japanTime);
+    const [day1Start,day1End,day2Start,day2End] = dates;
+    if (dates.every(Number.isFinite)) {
+      const local = dates.map(value => new Date(value + 9*36e5));
+      const dayName = d => ['SUN','MON','TUE','WED','THU','FRI','SAT'][d.getUTCDay()];
+      const md = d => d.toISOString().slice(5,10).replace('-','.');
+      const year = d => d.getUTCFullYear();
+      const time = d => d.toISOString().slice(11,16);
+      $('#festival-date').innerHTML = [0,2].map(i => `<span class="date-part">${i===0 || year(local[0])!==year(local[2]) ? '<span>'+year(local[i])+'.</span>' : ''}${md(local[i])}<b>${dayName(local[i])}</b></span>`).join('<i></i>');
+      $$('.day-tabs b').forEach((item, i) => item.textContent = md(local[2*i]) + ' ' + dayName(local[2*i]));
+      $('#festival-hours').innerHTML = [0,2].map(i => `<p><b>${md(local[i])} ${dayName(local[i])}</b> ${time(local[i])}–${time(local[i+1])}</p>`).join('');
+    }
+    function festivalState(now = Date.now()) {
       if (![day1Start,day1End,day2Start,day2End].every(Number.isFinite)) return { mode:'ended', message:'開催日時が未設定です' };
       if (now < day1Start) return { mode:'countdown', label:'COUNTDOWN', target:day1Start };
       if (now < day1End) return { mode:'live', message:'聖光祭 開催中' };
@@ -159,8 +341,8 @@
     function tick() {
       const countdown = document.querySelector('#countdown');
       const endedMessage = document.querySelector('#countdown-ended');
-      const label = document.querySelector('#countdown-label');
-      const state = festivalState(siteData.settings);
+      const label = document.querySelector('#countdown-label span');
+      const state = festivalState();
       if (state.mode !== 'countdown') {
         countdown.hidden = true;
         endedMessage.hidden = false;
@@ -172,86 +354,65 @@
       const distance = Math.max(0, state.target - Date.now());
       countdown.hidden = false;
       endedMessage.hidden = true;
-      label.textContent = state.label;
+      if (label.textContent !== state.label) label.textContent = state.label;
       countdown.closest('.countdown-card').classList.remove('is-ended');
       const days = Math.floor(distance / 864e5);
       const hours = Math.floor(distance / 36e5) % 24;
       const minutes = Math.floor(distance / 6e4) % 60;
       const seconds = (distance % 6e4) / 1000;
-      const values = [String(days), String(hours), String(minutes), seconds.toFixed(1)];
+      const values = [String(days), String(hours), String(minutes), (Math.floor(seconds*10)/10).toFixed(1)];
       const progress = [(days % 30) / 30, hours / 24, minutes / 60, seconds / 60];
       document.querySelectorAll('#countdown .countdown-unit').forEach((unit, index) => {
-        unit.querySelector('strong').textContent = values[index];
-        unit.style.setProperty('--clock-turn', `${progress[index] * 360}deg`);
+        const number = unit.querySelector('strong');
+        if (number.textContent !== values[index]) number.textContent = values[index];
+        if (!reduceMotion) unit.style.setProperty('--clock-turn', `${progress[index] * 360}deg`);
       });
     }
     tick();
-    setInterval(tick, 100);
+    setInterval(() => { if (!document.hidden) tick(); }, reduceMotion ? 1000 : 100);
 
-    const toggle = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('#main-nav');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.classList.toggle('open', open);
-      toggle.setAttribute('aria-expanded', open);
-      toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
-    });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    function closeMenu(){
       nav.classList.remove('open');
       toggle.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'メニューを開く');
-    }));
-    function returnHome(event) {
+    }
+    const toggle = $('.menu-toggle'), nav = $('#main-nav');
+    toggle.addEventListener('click', () => {
+      if (nav.classList.contains('open')) return closeMenu();
+      nav.classList.add('open');
+      toggle.classList.add('open');
+      toggle.setAttribute('aria-expanded','true');
+      toggle.setAttribute('aria-label','メニューを閉じる');
+    });
+    document.addEventListener('click', e => { if(!toggle.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', e => {
+      if(e.key==='Escape' && nav.classList.contains('open')) { closeMenu(); toggle.focus(); }
+    });
+    window.matchMedia('(min-width: 881px)').addEventListener('change', closeMenu);
+    $$('a[href="#home"]').forEach(link => link.addEventListener('click', event => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      window.scrollTo({ top: 0, behavior: scrollBehavior });
       history.replaceState(null, '', '#home');
+    }));
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          reveal.unobserve(entry.target);
+        }
+      }), { threshold: .05 });
+      $$('.reveal, .booth-grid article').forEach(el => { el.classList.add('enter'); reveal.observe(el); });
     }
-    document.querySelectorAll('a[href="#home"]').forEach(link => link.addEventListener('click', returnHome));
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      nav.classList.remove('open');
-      toggle.classList.remove('open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.setAttribute('aria-label', 'メニューを開く');
-    });
-
-    const links = [...nav.querySelectorAll('a')];
-    document.querySelectorAll('main section').forEach(section => {
-      new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) links.forEach(link => link.classList.toggle('active', link.hash === '#' + entry.target.id));
-      }), { rootMargin: '-45% 0px -50%' }).observe(section);
-    });
-
-    const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    }), { threshold: .12 });
-    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
-
-    const sectionObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('section-in');
-    }), { threshold: .08 });
-    document.querySelectorAll('main > .section').forEach(section => sectionObserver.observe(section));
-
-    const boothRevealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        boothRevealObserver.unobserve(entry.target);
-      }
-    }), { threshold: .18 });
-    document.querySelectorAll('.booth-grid article').forEach((card, index) => {
-      card.style.setProperty('--card-delay', `${Math.min(index, 5) * 70}ms`);
-      boothRevealObserver.observe(card);
-    });
-
     let selectedFloor = 'all';
     const searchInput = document.querySelector('#search');
     const filterButtons = document.querySelectorAll('.filters button');
     const boothCards = document.querySelectorAll('.booth-grid article');
     const emptyMessage = document.querySelector('.empty');
     function filterBooths() {
-      const query = searchInput.value.toLowerCase();
+      const query = searchInput.value.normalize('NFKC').trim().toLowerCase();
       let shown = 0;
       boothCards.forEach(card => {
         const matches = (selectedFloor === 'all' || card.dataset.floor === selectedFloor) && card.dataset.search.toLowerCase().includes(query);
@@ -259,13 +420,14 @@
         if (matches) shown++;
       });
       emptyMessage.hidden = shown > 0;
-      document.querySelector('#booth-grid').scrollTo({ left: 0, behavior: 'smooth' });
+      document.querySelector('#booth-grid').scrollTo({ left: 0, behavior: 'instant' });
       requestAnimationFrame(updateBoothCarousel);
     }
     searchInput.addEventListener('input', filterBooths);
     filterButtons.forEach(button => button.addEventListener('click', () => {
       filterButtons.forEach(item => item.classList.remove('active'));
       button.classList.add('active');
+      filterButtons.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
       selectedFloor = button.dataset.floor;
       filterBooths();
     }));
@@ -280,55 +442,51 @@
 
     function boothStep() {
       const first = visibleBoothCards()[0];
-      return first ? first.getBoundingClientRect().width + 18 : boothGrid.clientWidth;
+      return first ? first.getBoundingClientRect().width + parseFloat(getComputedStyle(boothGrid).columnGap) : boothGrid.clientWidth;
     }
 
     function updateBoothCarousel() {
       const visible = visibleBoothCards();
       const total = visible.length;
-      document.querySelector('#booth-total').textContent = String(total).padStart(2, '0');
+      document.querySelector('#booth-total').textContent = String(total);
+      $('.carousel-buttons').hidden = boothGrid.scrollWidth <= boothGrid.clientWidth+2;
       boothPrev.disabled = boothGrid.scrollLeft <= 2;
       boothNext.disabled = boothGrid.scrollLeft + boothGrid.clientWidth >= boothGrid.scrollWidth - 2;
     }
 
-    boothPrev.addEventListener('click', () => boothGrid.scrollBy({ left: -boothStep(), behavior: 'smooth' }));
-    boothNext.addEventListener('click', () => boothGrid.scrollBy({ left: boothStep(), behavior: 'smooth' }));
+    boothPrev.addEventListener('click', () => boothGrid.scrollBy({ left: -boothStep(), behavior: scrollBehavior }));
+    boothNext.addEventListener('click', () => boothGrid.scrollBy({ left: boothStep(), behavior: scrollBehavior }));
     boothGrid.addEventListener('scroll', updateBoothCarousel, { passive: true });
     window.addEventListener('resize', updateBoothCarousel);
+    filterBooths();
     updateBoothCarousel();
 
-    const progressBar = document.querySelector('#scroll-progress-bar');
-    const backToTop = document.querySelector('#back-to-top');
-    const hero = document.querySelector('.hero');
-    const heroOrbit = document.querySelector('.hero-orbit');
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let scrollTicking = false;
-
-    function updateScrollEffects() {
-      const scrollTop = window.scrollY;
-      const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-      const pageProgress = scrollRange > 0 ? scrollTop / scrollRange : 0;
-      progressBar.style.transform = `scaleX(${pageProgress})`;
-      document.documentElement.style.setProperty('--signal-progress', `${pageProgress * 100}%`);
-      backToTop.classList.toggle('visible', scrollTop > 650);
-      if (heroOrbit) heroOrbit.style.transform = `translate3d(0, ${Math.min(scrollTop * .12, 90)}px, 0)`;
-      if (hero && !reduceMotion) {
-        const coverProgress = Math.min(1, scrollTop / Math.max(window.innerHeight * .9, 1));
-        hero.style.setProperty('--hero-light', String(1 - coverProgress * .28));
-      }
-      scrollTicking = false;
+    const progressBar = $('#scroll-progress-bar'), backToTop = $('#back-to-top');
+    const hero = $('.hero'), header = $('.site-header'), links = $$('#main-nav a[href^="#"]');
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(([entry]) => hero.style.setProperty('--post-height',entry.contentRect.height+'px')).observe(hero);
     }
 
-    window.addEventListener('scroll', () => {
-      if (!scrollTicking) {
-        requestAnimationFrame(updateScrollEffects);
-        scrollTicking = true;
-      }
-    }, { passive: true });
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    let scrollTicking = false;
+    function updateScrollEffects() {
+      const scrollTop = window.scrollY;
+      const range = document.documentElement.scrollHeight - innerHeight;
+      progressBar.style.transform = `scaleX(${range > 0 ? scrollTop / range : 0})`;
+      backToTop.classList.toggle('visible',scrollTop > 650);
+      header.classList.toggle('scrolled',scrollTop > 18);
+      const current = range-scrollTop < 2 ? links.at(-1) : links.filter(a => $(a.hash).getBoundingClientRect().top <= header.offsetHeight + 90).at(-1);
+      links.forEach(a => a.classList.toggle('active', a===current));
+      scrollTicking = false;
+    }
+    function queueEffects() {
+      if (!scrollTicking) { requestAnimationFrame(updateScrollEffects); scrollTicking = true; }
+    }
+    window.addEventListener('scroll',queueEffects,{passive:true});
+    window.addEventListener('resize',queueEffects);
+    backToTop.addEventListener('click', () => $('a.brand').click());
     updateScrollEffects();
 
-    const schedule = siteData.schedule;
+    const schedule = siteData.schedule || {};
     const scheduleVenues = ['外ステージ', '講堂', '小講堂', '音楽室2'];
     const normalizeVenue = venue => venue === '屋外ステージ' ? '外ステージ' : venue;
     const timeToMinutes = time => { const [hours, minutes] = time.split(':').map(Number); return hours * 60 + minutes; };
@@ -337,8 +495,8 @@
     let scheduleRevealObserver;
     function animateSchedule() {
       scheduleRevealObserver?.disconnect();
-      const items = [...document.querySelectorAll('#timeline .schedule-reveal')];
-      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window) || reduceMotion) return;
+      const items = $$('#timeline .schedule-reveal');
       scheduleRevealObserver = new IntersectionObserver(entries => {
         const visible = entries.filter(entry => entry.isIntersecting);
         if (!visible.length) return;
@@ -346,8 +504,7 @@
         visible.forEach(({ target }) => {
           const diagonal = Number(target.dataset.waveRow) - firstRow + Number(target.dataset.waveCol);
           target.style.setProperty('--wave-delay', `${Math.min(diagonal * 85, 680)}ms`);
-          target.classList.remove('wave-pending');
-          target.classList.add('wave-shown');
+          target.classList.replace('wave-pending','wave-shown');
           scheduleRevealObserver.unobserve(target);
         });
       }, { threshold: .08 });
@@ -356,33 +513,79 @@
         scheduleRevealObserver.observe(item);
       });
     }
-    function renderSchedule(day) {
-      const events = schedule[day] || [];
-      const allEvents = Object.values(schedule).flat();
-      const allMinutes = allEvents.flatMap(event => [timeToMinutes(event[0]), timeToMinutes(scheduleEndTime(event))]).filter(Number.isFinite);
-      const firstMinute = allMinutes.length ? Math.floor(Math.min(...allMinutes) / 30) * 30 : 540;
-      const lastMinute = allMinutes.length ? Math.ceil(Math.max(...allMinutes) / 30) * 30 : 960;
-      const timeSlots = Array.from({ length: Math.floor((lastMinute - firstMinute) / 30) + 1 }, (_, index) => firstMinute + index * 30);
-      const rows = timeSlots.map((slotMinute, rowIndex) => {
-        const time = minutesToTime(slotMinute);
-        const cells = scheduleVenues.map(venue => {
-          const matched = events.filter(event => { const eventMinute = timeToMinutes(event[0]); return eventMinute >= slotMinute && eventMinute < slotMinute + 30 && normalizeVenue(event[2]) === venue; });
-          const venueIndex = scheduleVenues.indexOf(venue);
-          return `<td>${matched.map(event => `<article class="schedule-event venue-${venueIndex} schedule-reveal" data-wave-row="${rowIndex + 1}" data-wave-col="${venueIndex + 1}"><span>${escapeHTML(event[3])}</span><h3>${escapeHTML(event[1])}</h3><small>${escapeHTML(event[0])}–${escapeHTML(scheduleEndTime(event))}</small></article>`).join('')}</td>`;
+    let selectedDay = Date.now()>=day1End && Date.now()<day2End ? 'day2' : 'day1';
+    const narrowSchedule = matchMedia('(max-width: 740px)');
+    let view = narrowSchedule.matches ? 'list' : 'table';
+    let viewSelected = false;
+    narrowSchedule.addEventListener('change', ({ matches }) => {
+      if (viewSelected) return;
+      view = matches ? 'list' : 'table';
+      renderSchedule();
+      queueEffects();
+    });
+    const eventHTML = (event, rowIndex, venueIndex) => `
+      <article class="schedule-event venue-${venueIndex} schedule-reveal" data-wave-row="${rowIndex+1}" data-wave-col="${venueIndex+1}">
+        <time>${escapeHTML(event[0])}<i>–</i>${escapeHTML(scheduleEndTime(event))}</time>
+        <h3>${escapeHTML(event[1])}</h3>
+        <span>${escapeHTML(view === 'list' ? normalizeVenue(event[2]) : event[3])}</span>
+      </article>`;
+
+    // Use actual table row spans for longer events. Overlapping items share a stack.
+    function timetable(events) {
+      const first = Math.floor(timeToMinutes(events[0][0])/30)*30;
+      const last = Math.ceil(Math.max(...events.map(event=>Math.max(timeToMinutes(event[0])+30,timeToMinutes(scheduleEndTime(event)))))/30)*30;
+      const slots = (last-first)/30;
+      const columns = scheduleVenues.map(venue=>{
+        const cells = Array.from({length:slots},()=>[]);
+        for (const event of events) {
+          if(normalizeVenue(event[2]) !== venue) continue;
+          const row=Math.floor((timeToMinutes(event[0])-first)/30);
+          const end=Math.max(row+1,Math.ceil((timeToMinutes(scheduleEndTime(event))-first)/30));
+          cells[row].push({event,end});
+        }
+        return cells;
+      });
+      const reserved = scheduleVenues.map(()=>0);
+      const rows = Array.from({length:slots},(_,row)=>{
+        const slot=first+30*row;
+        const cells=columns.map((column,col)=>{
+          if(row < reserved[col])return '';
+          const entries=column[row];
+          if(!entries.length) return '<td></td>';
+          let until=Math.max(...entries.map(e=>e.end));
+          for(let i=row+1;i<until;i++) {
+            if(column[i].length){until=i;break}
+          }
+          reserved[col]=until;
+          return `<td rowspan="${until-row}" class="has-event"><div class="slot-events">${entries.map(e=>eventHTML(e.event,row,col)).join('')}</div></td>`;
         }).join('');
-        return `<tr><th scope="row"><time class="${slotMinute % 60 === 30 ? 'half-hour' : 'on-hour'}">${escapeHTML(time)}</time></th>${cells}</tr>`;
+        return `<tr><th scope="row"><time class="${slot%60?'half-hour':'on-hour'}">${minutesToTime(slot)}</time></th>${cells}</tr>`;
       }).join('');
-      document.querySelector('#timeline').innerHTML = events.length ? `<div class="schedule-table-wrap"><table class="schedule-grid"><thead><tr><th scope="col">TIME</th>${scheduleVenues.map((venue, index) => `<th scope="col" class="venue-head-${index} schedule-reveal" data-wave-row="0" data-wave-col="${index + 1}">${escapeHTML(venue)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="schedule-empty">この日の予定はまだありません。</p>';
+      const headings=scheduleVenues.map((venue,i)=>`<th scope="col" class="venue-${i}"><span>${venue}</span></th>`).join('');
+      return `<div class="schedule-table-wrap" tabindex="0" role="region" aria-label="会場別の時間割"><table class="schedule-grid"><thead><tr><th scope="col">TIME</th>${headings}</tr></thead><tbody>${rows}</tbody></table></div>`;
+    }
+    function renderSchedule() {
+      $$('.day-tabs button').forEach(item => item.setAttribute('aria-pressed',String(item.dataset.day === selectedDay)));
+      $$('.view-tabs button').forEach(item => item.setAttribute('aria-pressed',String(item.dataset.view === view)));
+      const events = (schedule[selectedDay] || []).slice().sort((a,b)=>timeToMinutes(a[0])-timeToMinutes(b[0]));
+      const timeline = $('#timeline');
+      if (!events.length) { timeline.innerHTML = '<p class="schedule-empty">この日の予定はまだありません。</p>'; return; }
+      timeline.innerHTML = view === 'list'
+        ? '<div class="schedule-list">' + events.map((event,i)=>eventHTML(event,i,scheduleVenues.indexOf(normalizeVenue(event[2])))).join('') + '</div>'
+        : timetable(events);
       animateSchedule();
     }
-    renderSchedule('day1');
-    document.querySelectorAll('.day-tabs button').forEach(button => button.addEventListener('click', () => {
-      document.querySelectorAll('.day-tabs button').forEach(item => item.classList.remove('active'));
-      button.classList.add('active');
-      document.querySelectorAll('.day-tabs button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      renderSchedule(button.dataset.day);
+    $$('.day-tabs button, .view-tabs button').forEach(button => button.addEventListener('click', () => {
+      selectedDay = button.dataset.day || selectedDay;
+      if (button.dataset.view) {
+        viewSelected = true;
+        view = button.dataset.view;
+      }
+      renderSchedule();
+      queueEffects();
     }));
-
+    renderSchedule();
+    queueEffects();
   </script>
 </body>
 </html>

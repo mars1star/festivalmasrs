@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="admin.css?v=compact-1">
+  <link rel="stylesheet" href="admin.css?v=frontier-home-1">
   <style>input[type="color"]{height:52px;padding:4px!important;cursor:pointer}input[type="color"]::-webkit-color-swatch-wrapper{padding:0}input[type="color"]::-webkit-color-swatch{border:0;border-radius:4px}.record-row{display:grid;grid-template-columns:30px minmax(0,1fr) 34px;border-bottom:1px solid var(--line);transition:.15s}.record-row.drag-over{background:#ff5a1f14;box-shadow:inset 0 2px var(--orange)}.record-row .record{border-bottom:0}.drag-handle{border:0;background:transparent;color:var(--ink);opacity:.35;cursor:grab;font-weight:700}.drag-handle:active{cursor:grabbing}.order-buttons{display:grid;align-content:center;gap:2px}.order-buttons button{width:30px;height:26px;border:0;background:transparent;color:var(--ink);cursor:pointer}.order-buttons button:hover{background:#fff}.order-help{margin:-18px 0 22px;font-size:10px;opacity:.5}@media(max-width:600px){.record-row{grid-template-columns:24px minmax(0,1fr) 32px}.drag-handle{padding:0}}</style>
   <style>
     :root{--ink:#08271b;--paper:#edf5e8;--orange:#2f9e44;--lime:#c8ea4b;--line:rgba(8,39,27,.15)}
@@ -20,7 +20,7 @@
     .logo-preview{height:116px;display:grid;place-items:center;background:#edf5e8;border:1px dashed rgba(8,39,27,.25);overflow:hidden}.logo-preview small{font-size:9px;letter-spacing:.14em;opacity:.4}.logo-preview img{display:block;width:100%;height:100%;padding:12px;object-fit:contain;background:#fff}
     .logo-controls{display:flex;align-items:flex-start;align-content:center;flex-wrap:wrap;gap:8px}.logo-pick,.logo-controls button{display:inline-flex!important;width:auto!important;padding:11px 14px;border:0;background:var(--ink);color:#fff;font-size:10px;font-weight:700;cursor:pointer}.logo-pick input{display:none}.logo-controls button{background:#e5eee0;color:var(--ink)}.logo-controls button:disabled{opacity:.4;cursor:not-allowed}.logo-controls p{flex-basis:100%;margin:4px 0 0;font-size:9px;line-height:1.6;opacity:.55}
     .countdown-help{margin:0;padding:14px 16px;background:#e9f4df;border-left:3px solid var(--orange);font-size:11px;line-height:1.8}.countdown-record b+span{margin-top:12px}
-    @media(max-width:600px){.logo-uploader{grid-template-columns:1fr}.logo-preview{height:130px}}@media(max-width:900px){.admin-sidebar nav{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:600px){.logo-uploader{grid-template-columns:1fr}.logo-preview{height:130px}}
   </style>
   <script src="site-data.js"></script>
 </head>
@@ -38,6 +38,7 @@
         <button type="button" data-section="booths"><span>02</span>展示・企画</button>
         <button type="button" data-section="schedule"><span>03</span>予定表</button>
         <button type="button" data-section="countdown"><span>04</span>カウントダウン</button>
+        <button type="button" data-section="home"><span>05</span>HOME素材</button>
       </nav>
       <div class="save-guide"><b>使い方</b><p>内容を編集したあと「サイトへ反映」を押し、保存先の <code>site-data.js</code> を上書きしてください。</p></div>
     </aside>
@@ -56,6 +57,31 @@
       </section>
     </main>
   </div>
+
+  <dialog id="palette-dialog" aria-labelledby="palette-title" aria-describedby="palette-instructions">
+    <header class="palette-header">
+      <div>
+        <h2 id="palette-title">キャッチコピーと色見本</h2>
+        <p id="palette-instructions">第67回の展示をもとにした65案です。英文か色を押すと、その項目だけ使えます。</p>
+      </div>
+      <button type="button" id="palette-close" aria-label="見本を閉じる">×</button>
+    </header>
+    <div class="palette-tools">
+      <input id="palette-search" type="search" placeholder="展示名・英文・カラーコードで検索" aria-label="展示名・英文・カラーコードで検索" autofocus>
+      <div id="palette-floors" role="group" aria-label="見本の階">
+        <button type="button" data-floor="0" aria-pressed="true">すべて</button>
+        <button type="button" data-floor="1" aria-pressed="false">1F</button>
+        <button type="button" data-floor="2" aria-pressed="false">2F</button>
+        <button type="button" data-floor="3" aria-pressed="false">3F</button>
+        <button type="button" data-floor="4" aria-pressed="false">4F</button>
+      </div>
+    </div>
+    <div id="palette-results" aria-label="展示の見本一覧" role="region"></div>
+    <footer class="palette-footer">
+      <span id="palette-current"></span>
+      <span id="palette-message" role="status"></span>
+    </footer>
+  </dialog>
 
   <dialog id="publish-dialog">
     <div class="dialog-icon">✓</div><h2>更新データを保存しました</h2><p>ダウンロードされた <b>site-data.js</b> を、サイトの同名ファイルと置き換えると反映完了です。</p><div><button id="close-dialog" type="button">閉じる</button><a href="index.html" target="_blank">サイトを確認</a></div>
@@ -76,7 +102,8 @@
       news: { title: 'ニュース', kicker: 'LATEST UPDATE', editor: 'ニュース', empty: 'ニュースはまだありません。' },
       booths: { title: '展示・企画', kicker: 'BOOTH GUIDE', editor: '展示企画', empty: '展示企画はまだありません。' },
       schedule: { title: '予定表', kicker: 'SCHEDULE', editor: '予定', empty: '予定はまだありません。' },
-      countdown: { title: 'カウントダウン', kicker: 'COUNTDOWN', editor: '開催日時', empty: '' }
+      countdown: { title: 'カウントダウン', kicker: 'COUNTDOWN', editor: '開催日時', empty: '' },
+      home: { title: 'HOME素材', kicker: 'FRONTIER', editor: 'ロゴと動画' }
     };
 
     const recordList = document.querySelector('#record-list');
@@ -139,6 +166,10 @@
     }
 
     function renderList() {
+      if (currentSection === 'home') {
+        recordList.innerHTML = '<div class="home-guide"><b>素材の置き方</b><p>画像と動画は、<code>website</code> フォルダの <code>site-data.js</code> と同じ場所に置いてください。入力するのはファイル名だけです。</p><p>サブフォルダに置く場合は <code>images/logo.svg</code> のように入力します。</p><p>「内容を保存」→「サイトへ反映」の順に押してください。素材はデータに埋め込まれないので、公開時はファイルも一緒にアップロードしてください。</p></div>';
+        return;
+      }
       const items = records();
       if (currentSection === 'countdown') {
         const item = items[0];
@@ -203,16 +234,405 @@
       remove.addEventListener('click', () => { fileInput.value = ''; showLogo(''); });
     }
 
+    function inkFor(color) {
+      const [r,g,b] = [1,3,5].map(offset => parseInt(color.slice(offset,offset+2),16)/255)
+        .map(c => c <= .04045 ? c/12.92 : ((c+.055)/1.055)**2.4);
+      return .2126*r+.7152*g+.0722*b > .18 ? '#02110d' : '#fff';
+    }
+
+    // Keep this inline generator identical in index.html, booth.html and admin.html.
+    // Only numbers derived from the seed are written into the SVG.
+    function patternHash(key) {
+      let hash = 2166136261;
+      for (const c of String(key)) hash = Math.imul(hash ^ c.codePointAt(0), 16777619);
+      return hash >>> 0;
+    }
+
+    function boothPattern(key) {
+      let state = patternHash(key);
+      const kind = state % 8;
+      const pick = (a, b) => {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return a + (b - a) * state / 4294967296;
+      };
+      const round = n => Math.round(n * 100) / 100;
+      const point = (r, a) => [round(r * Math.cos(a)), round(r * Math.sin(a))].join(' ');
+      const rotation = round(pick(-65, 65));
+      const direction = pick(0, 1) < .5 ? -1 : 1;
+      const count = Math.floor(pick(24, 39));
+      const twist = pick(27, 86);
+      const inner = pick(28, 50);
+      const width = round(pick(.84, 1.28));
+      const repeat = (n, draw) => Array.from({length:n}, (_,i) => draw(i / (n - 1), i)).join('');
+      const path = d => '<path d="' + d + '"/>';
+      let lines = '';
+      if (kind === 0 || kind === 7) {
+        // Rotating polygon contours.
+        const sides = kind === 7 ? 4 : Math.floor(pick(5, 9));
+        const polygon = 'M' + Array.from({length:sides}, (_,i) => point(108, 2*Math.PI*i/sides)).join('L') + 'Z';
+        lines = repeat(count, t => {
+          const scale = round((inner + (108 - inner)*t) / 108);
+          return `<path d="${polygon}" transform="rotate(${round(t*twist)}) scale(${scale})" stroke-width="${round(width/scale)}"/>`;
+        });
+      } else if (kind === 1 || kind === 3) {
+        // Offset contours and folded, rounded frames.
+        const drift = pick(12, 30);
+        lines = repeat(count, t => {
+          const r = round(inner + (103-inner)*t), x = round((1-t)*drift);
+          if (kind === 1) return `<ellipse cx="${x}" rx="${r}" ry="${round(r*(.72+t*.28))}" transform="rotate(${round(t*twist)})"/>`;
+          const h = round(.78*r);
+          return `<rect x="${-r}" y="${-h}" width="${round(2*r)}" height="${round(2*h)}" rx="${round(6+drift*t)}" transform="rotate(${round(t*twist)})"/>`;
+        });
+      } else if (kind === 2 || kind === 4) {
+        // Bent spokes and swept radial lines.
+        const bend = twist * Math.PI / 230;
+        const steps = count * 2;
+        const waves = Math.floor(pick(2, 6));
+        lines = repeat(steps, (_,i) => {
+          const a = 2*Math.PI*i/steps;
+          const r = 100 + 10*Math.sin(waves*a);
+          const start = 'M' + point(inner, a);
+          return path(start + (kind === 4
+            ? 'L' + point(74,a+bend*.68) + 'L' + point(r,a+bend*.54)
+            : 'Q' + point(80,a) + ' ' + point(r,a+bend)));
+        });
+      } else if (kind === 5) {
+        // A fan of tilted orbits.
+        const sweep = pick(104, 166);
+        lines = repeat(count, t => `<ellipse rx="106" ry="${round(inner+12+22*t)}" transform="rotate(${round(t*sweep)})"/>`);
+      } else {
+        // Alternating arcs with two staggered breaks.
+        const gap = pick(.12, .5);
+        lines = repeat(count, t => {
+          const r = round(inner + (107-inner)*t), a = t*twist*Math.PI/180;
+          return repeat(2, side => {
+            const from = a + side*Math.PI;
+            return path('M'+point(r,from)+'A'+r+' '+r+' 0 0 1 '+point(r,from+Math.PI-gap));
+          });
+        });
+      }
+      return `<svg class="booth-pattern" viewBox="-120 -120 240 240" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="${width}"><g transform="rotate(${rotation}) scale(${direction} 1)">${lines}</g></svg>`;
+    }
+
+    function nextPattern(previous) {
+      let key;
+      do {
+        key = crypto.getRandomValues(new Uint32Array(2)).join('-');
+      } while (previous != null && patternHash(key) % 8 === patternHash(previous) % 8);
+      return key;
+    }
+
+    // Reference colours and taglines are kept separate from the saved exhibition data.
+    const boothSamples = [
+      [1,"リアル野球盤","#D6452D","SWING FOR GLORY"],
+      [1,"This is Football","#22A447","KICK THE LIMIT"],
+      [1,"測定 or 決闘！50m VS 陸上部","#FF6B1A","RUN YOUR FASTEST"],
+      [1,"美術部展示","#7B61FF","CREATE BEYOND"],
+      [1,"選択芸術展示","#D85CA8","HIDDEN TALENTS"],
+      [1,"技術展示","#607D8B","MAKE IT REAL"],
+      [1,"少林寺拳法演武","#B3261E","POWER IN HARMONY"],
+      [1,"魔女の卓球便","#5B3FA3","SERVE THE MAGIC"],
+      [1,"剣道部","#2F2A24","TRUST YOUR SENSES"],
+      [1,"食堂","#2E7D6B","TASTE THE FESTA"],
+      [1,"くれえぷ屋","#F28AB2","WRAP THE JOY"],
+      [1,"麺's run run","#E5A11A","RUN FOR NOODLES"],
+      [1,"COSTACO","#E94B2C","BITE THE SPICE"],
+      [1,"鳥紳士","#8B4A2F","GRILL THE MOMENT"],
+      [1,"HOT DOG PARTY","#D92D20","PARTY IN A BUN"],
+      [1,"聖光チャーハン","#E8A317","WOK THIS WAY"],
+      [1,"SEIKO DRINK","#1D9FD1","COOL YOUR DAY"],
+      [1,"SEIKO SHAVED","#45BEEB","TASTE THE SUMMER"],
+      [2,"ポケモンセンター Seiko","#F4C430","BATTLE MEETS WONDER"],
+      [2,"SEIKO - POP","#FFB000","POP INTO HAPPINESS"],
+      [2,"地理・歴史巡見部","#8B5E3C","STEP INTO HISTORY"],
+      [2,"聖光e-Sports同好会","#625BF6","READY PLAYER SEIKO"],
+      [2,"手荷物預かり所","#64748B","LIGHTEN YOUR FESTA"],
+      [2,"MUSIC SQUARE","#E149A0","PLAY YOUR SOUND"],
+      [2,"東方同好会","#D94A64","ENTER THE BULLET DREAM"],
+      [2,"地学天文学部","#253A8F","FIND YOUR UNIVERSE"],
+      [2,"物理科学部","#00A6A6","TOUCH THE SCIENCE"],
+      [2,"交通研究部","#1F6FB2","ALL ABOARD"],
+      [2,"聖光かるた会","#C23B4A","FASTER THAN WORDS"],
+      [2,"生物部","#258B57","LIFE UP CLOSE"],
+      [2,"エースを狙え","#87B940","AIM FOR ACE"],
+      [2,"教員本部","#385E72","HERE TO HELP"],
+      [3,"教室からの脱出","#4F46E5","BEAT THE CLOCK"],
+      [3,"ぶいえいす","#FF7A00","TEST YOUR LIMITS"],
+      [3,"題名のない音楽喫茶","#6F4E37","SIP THE MELODY"],
+      [3,"スナイパー射的","#556B2F","ONE SHOT ONE CHANCE"],
+      [3,"ご当地研究会","#27A7A0","TRAVEL WITHOUT LEAVING"],
+      [3,"マジック同好会","#6D28D9","BELIEVE THE IMPOSSIBLE"],
+      [3,"クイズ研究会","#2563EB","BUZZ INTO VICTORY"],
+      [3,"カードゲーム同好会","#E44D26","DRAW YOUR DESTINY"],
+      [3,"えんにち。","#E53935","PLAY THE FESTIVAL"],
+      [3,"プロ野球研究会","#1D4ED8","KNOW THE GAME"],
+      [3,"ぎゃんぶる。","#167A5A","BET ON YOUR WITS"],
+      [3,"駅弁","#B66A3C","TASTE THE JOURNEY"],
+      [3,"コンピュータ部","#00A4D6","CODE PLAY IMAGINE"],
+      [3,"早撃ちジョニー","#B7412B","DRAW BEFORE DAWN"],
+      [3,"古本市","#8C6A43","FIND YOUR NEXT STORY"],
+      [3,"聖書研究会","#6B4F9A","DISCOVER THE ORIGIN"],
+      [3,"ぼーるぽこぽこ","#FF8C32","KEEP WONDER MOVING"],
+      [3,"ライブハウス","#E11D48","TURN UP THE FESTA"],
+      [4,"SeSDA（宇宙食販売）","#243B7A","TASTE BEYOND EARTH"],
+      [4,"教室劇","#C94C4C","ENGLISH MEETS RAKUGO"],
+      [4,"GUNDAM BASE SEIKO","#2F6EB5","BUILD THE FUTURE"],
+      [4,"生徒会グッズ販売","#FF7A59","TAKE SEIKO HOME"],
+      [4,"SeSDA","#1C2F63","REACH FOR THE MOON"],
+      [4,"聖光おみやげ","#D8A23A","A TASTE OF SEIKO"],
+      [4,"Disney Fan Seiko","#3A72D8","UNLOCK THE MAGIC"],
+      [4,"インターアクトクラブ","#D95B45","CRAFTS CONNECT WORLDS"],
+      [4,"聖光グッズ販売","#315C8B","WEAR THE SPIRIT"],
+      [4,"生徒会企画","#FF7043","DISCOVER SEIKO"],
+      [4,"入試相談コーナー","#2F7D6B","ASK YOUR FUTURE"],
+      [4,"消しピン","#F2C94C","FLICK TO WIN"],
+      [4,"現役医師の会","#169B8F","CARE MEETS COMMUNITY"],
+      [4,"聖光道場","#7A5230","MAKE YOUR MOVE"],
+      [4,"数学研究会","#3E5CB8","THINK BEYOND ANSWERS"]
+    ];
+    const palette = document.querySelector('#palette-dialog');
+    const colorSearch = document.querySelector('#palette-search');
+    const paletteFloors = document.querySelector('#palette-floors');
+    const results = document.querySelector('#palette-results');
+    const paletteMessage = document.querySelector('#palette-message');
+    const normalizeColorQuery = text => text.normalize('NFKC').toLowerCase().replace(/[\s#]/g, '');
+    let paletteFloor = 0;
+
+    function copyButton(value, label) {
+      return `<button type="button" class="palette-copy" data-copy="${escapeHTML(value)}" aria-label="${escapeHTML(value)} をコピー" title="${label}をコピー">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v12h2"/></svg>
+      </button>`;
+    }
+
+    function showColors() {
+      const key = normalizeColorQuery(colorSearch.value);
+      const selected = form.elements.color.value.toUpperCase();
+      const currentCopy = form.elements.catchcopy.value.trim();
+      const filtered = boothSamples.filter(([floor,name,hex,tagline]) =>
+        (!paletteFloor || floor === paletteFloor) &&
+        [name,hex,tagline].some(value => normalizeColorQuery(value).includes(key))
+      );
+      paletteFloors.querySelectorAll('button').forEach(button =>
+        button.setAttribute('aria-pressed', String(Number(button.dataset.floor) === paletteFloor))
+      );
+      results.innerHTML = filtered.map(([floor,name,hex,tagline]) => `
+        <article class="palette-item">
+          <div class="sample-head"><span>${floor}F</span><b>${escapeHTML(name)}</b></div>
+          <div class="sample-row">
+            <button type="button" class="palette-use sample-tagline" data-tagline="${escapeHTML(tagline)}" aria-pressed="${tagline === currentCopy}" aria-label="${escapeHTML(tagline)} を使う">
+              <strong>${escapeHTML(tagline)}</strong>
+            </button>
+            ${copyButton(tagline, 'キャッチコピー')}
+          </div>
+          <div class="sample-row">
+            <button type="button" class="palette-use" data-color="${hex}" aria-pressed="${hex === selected}" aria-label="${floor}F ${escapeHTML(name)} ${hex} を使う">
+              <span class="palette-swatch" style="background:${hex};color:${inkFor(hex)}">${hex === selected ? '✓' : ''}</span>
+              <code>${hex}</code>
+            </button>
+            ${copyButton(hex, 'カラーコード')}
+          </div>
+          <button type="button" class="sample-both" data-color="${hex}" data-tagline="${escapeHTML(tagline)}" aria-label="${escapeHTML(name)} の両方を使う">両方を使う</button>
+        </article>`).join('') || '<p class="palette-empty">一致する見本がありません。階や検索語を変えてください。</p>';
+      results.scrollTop = 0;
+      paletteMessage.textContent = filtered.length + ' 件';
+    }
+
+    function openColors() {
+      paletteFloor = 0;
+      colorSearch.value = '';
+      document.querySelector('#palette-current').textContent = '現在の色　' + form.elements.color.value.toUpperCase();
+      showColors();
+      palette.showModal();
+    }
+
+    function applySample(field, value) {
+      const input = form.elements[field];
+      input.value = value;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+
+    document.querySelector('#palette-close').addEventListener('click', () => palette.close());
+    colorSearch.addEventListener('input', showColors);
+    paletteFloors.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      paletteFloor = Number(button.dataset.floor);
+      showColors();
+    });
+    results.addEventListener('click', async event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      const {color, tagline, copy} = button.dataset;
+      if (color || tagline) {
+        if (color) applySample('color', color);
+        if (tagline) applySample('catchcopy', tagline);
+        palette.close();
+        const changed = color && tagline ? 'キャッチコピーと色' : tagline ? 'キャッチコピー' : color;
+        status.textContent = changed + ' を選びました。「内容を保存」で確定できます。';
+      } else if (copy) {
+        try {
+          await navigator.clipboard.writeText(copy);
+          paletteMessage.textContent = copy + ' をコピーしました';
+        } catch {
+          const selection = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(button.parentElement.querySelector('code, strong'));
+          selection.removeAllRanges();
+          selection.addRange(range);
+          paletteMessage.textContent = '選択したコードをコピーしてください。';
+        }
+      }
+    });
+
+    function taglineField(value) {
+      return `<div class="tagline-field">
+        <label for="booth-tagline">キャッチコピー</label>
+        <input type="text" name="catchcopy" id="booth-tagline" value="${escapeHTML(value)}" required>
+        <div class="tagline-actions">
+          <button type="button" id="open-taglines" aria-haspopup="dialog" aria-controls="palette-dialog">キャッチコピーを選ぶ（65案）</button>
+          <button type="button" id="reset-tagline" disabled>元の文に戻す</button>
+        </div>
+      </div>`;
+    }
+
+    function cardColorField(color) {
+      return `<div class="card-color-field">
+        <label for="card-color">カードカラー</label>
+        <div class="color-row">
+          <input type="color" id="card-color" name="color" value="${escapeHTML(color)}" required>
+          <code id="color-hex"></code>
+          <button type="button" id="open-colors" aria-haspopup="dialog" aria-controls="palette-dialog">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="8" height="8" rx="2" fill="#ff895b"/><rect x="11" y="1" width="8" height="8" rx="2" fill="#cce82f"/><rect x="1" y="11" width="8" height="8" rx="2" fill="#94f0bf"/><rect x="11" y="11" width="8" height="8" rx="2" fill="#a798ff"/></svg>
+            色見本から選ぶ（65色）
+          </button>
+          <button type="button" id="reset-color" disabled>元の色に戻す</button>
+        </div>
+      </div>`;
+    }
+
+    function patternField(item) {
+      const seed = item.patternSeed ?? item.id ?? nextPattern();
+      return `<section class="pattern-field" aria-label="カードの模様">
+        <input type="hidden" name="patternSeed" value="${escapeHTML(seed)}">
+        <div class="pattern-heading"><b>カードの模様</b><span>プレビュー</span></div>
+        <div class="pattern-inner">
+          <div class="pattern-preview"><div class="card-art"><b></b></div></div>
+          <div class="pattern-actions">
+            <button type="button" id="generate-pattern">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6l3 3M21 3v6h-6M21 12a9 9 0 0 1-15 6l-3-3M3 21v-6h6"/></svg>
+              模様を再生成
+            </button>
+            <button type="button" id="undo-pattern" disabled>前の模様に戻す</button>
+          </div>
+        </div>
+        <p>展示一覧と詳細ページで同じ模様を使います。気に入ったら「内容を保存」を押してください。</p>
+      </section>`;
+    }
+
+    function setupPattern() {
+      const {patternSeed, color, catchcopy, title} = form.elements;
+      const art = form.querySelector('.card-art');
+      const copy = art.querySelector('b');
+      const previous = [];
+      const undo = document.querySelector('#undo-pattern');
+      const originalColor = color.value;
+      const originalTagline = catchcopy.value;
+      const resetTagline = document.querySelector('#reset-tagline');
+      document.querySelector('#open-taglines').addEventListener('click', openColors);
+      resetTagline.addEventListener('click', () => {
+        applySample('catchcopy', originalTagline);
+        status.textContent = '元のキャッチコピーに戻しました。';
+      });
+      const resetColor = document.querySelector('#reset-color');
+      document.querySelector('#open-colors').addEventListener('click', openColors);
+      resetColor.addEventListener('click', () => {
+        applySample('color', originalColor);
+        status.textContent = '元の色に戻しました。';
+      });
+      function updateText() {
+        copy.textContent = catchcopy.value || title.value || 'FRONTIER';
+        resetTagline.disabled = catchcopy.value === originalTagline;
+      }
+      function updateColor() {
+        document.querySelector('#color-hex').textContent = color.value.toUpperCase();
+        resetColor.disabled = color.value === originalColor;
+        art.style.setProperty('--accent', color.value);
+        art.style.setProperty('--text', inkFor(color.value));
+      }
+      function draw(seed) {
+        patternSeed.value = seed;
+        art.querySelector('svg')?.remove();
+        art.insertAdjacentHTML('afterbegin', boothPattern(seed));
+        undo.disabled = previous.length === 0;
+      }
+      document.querySelector('#generate-pattern').addEventListener('click', () => {
+        previous.push(patternSeed.value);
+        draw(nextPattern(patternSeed.value));
+        status.textContent = '模様を変更しました。「内容を保存」で確定できます。';
+      });
+      undo.addEventListener('click', () => {
+        if (previous.length) draw(previous.pop());
+        status.textContent = '前の模様に戻しました。';
+      });
+      color.addEventListener('input', updateColor);
+      [catchcopy,title].forEach(input => input.addEventListener('input', updateText));
+      updateText();
+      updateColor();
+      draw(patternSeed.value);
+    }
+
+    const homeFiles = {
+      homeLogo: /^(?:\.\/)?(?:[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\/)*[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\.(?:svg|png|jpe?g|webp|avif|gif)$/iu,
+      sloganVideo: /^(?:\.\/)?(?:[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\/)*[\p{L}\p{N}_-][\p{L}\p{N}_. -]*\.(?:mp4|webm)$/iu
+    };
+
     function renderForm(item = {}) {
-      document.querySelector('#editor-mode').textContent = currentSection === 'countdown' ? '表示設定' : selectedId ? '編集中' : '新規追加';
-      document.querySelector('#editor-title').textContent = currentSection === 'countdown' ? 'カウントダウンを設定' : `${sectionInfo[currentSection].editor}を${selectedId ? '編集' : '追加'}`;
-      deleteButton.hidden = !selectedId || currentSection === 'countdown';
+      const isSetting = currentSection === 'countdown' || currentSection === 'home';
+      document.querySelector('#editor-mode').textContent = isSetting ? '表示設定' : selectedId ? '編集中' : '新規追加';
+      document.querySelector('#editor-title').textContent = isSetting ? sectionInfo[currentSection].title + 'を設定' : sectionInfo[currentSection].editor + 'を' + (selectedId ? '編集' : '追加');
+      deleteButton.hidden = !selectedId || isSetting;
+      if (currentSection === 'home') {
+        form.innerHTML = `
+          <label class="home-file wide"><span>ロゴ画像（任意）</span>
+            <input type="text" name="homeLogo" value="${escapeHTML(data.settings.homeLogo)}" placeholder="logo.svg" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <small>SVG・PNG・JPEG・WebP・AVIF・GIF。空欄にすると「FRONTIER」の文字を表示します。</small>
+          </label>
+          <label class="home-file wide"><span>スローガン動画（任意）</span>
+            <input type="text" name="sloganVideo" value="${escapeHTML(data.settings.sloganVideo)}" placeholder="slogan.mp4" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <small>MP4・WebM（横長の16:9を推奨）。空欄にすると幾何学模様を表示します。</small>
+          </label>`;
+        for (const input of form.querySelectorAll('input')) {
+          input.addEventListener('input', () => { input.setCustomValidity(''); status.textContent = ''; });
+        }
+      }
       if (currentSection === 'news') form.innerHTML = field('日付','date','date',item.date || new Date().toISOString().slice(0,10)) + field('種類','tag','select',item.tag || 'INFO',['INFO','BOOTH','IMPORTANT']) + field('見出し','title','textarea',item.title || '');
-      if (currentSection === 'booths') form.innerHTML = field('企画名','title','text',item.title || '') + field('階','floor','select',item.floor || '1F',['1F','2F','3F','4F']) + field('場所','place','text',item.place || '') + logoField(item.logo || '') + field('一覧用の短い紹介文','description','textarea',item.description || '') + field('専用ページの詳しい紹介文','detail','textarea',item.detail || item.description || '') + field('検索キーワード','keywords','text',item.keywords || '') + field('英語キャッチコピー（ロゴ未登録時に表示）','catchcopy','text',item.catchcopy || '') + field('カードカラー','color','color',item.color || '#ff5a1f') + field('マップにピンを表示','mapVisible','select',String(item.mapVisible ?? true),[['true','表示する'],['false','表示しない']]) + field('ピンの横位置（0〜100）','mapX','number',item.mapX ?? 50) + field('ピンの縦位置（0〜100）','mapY','number',item.mapY ?? 50) + field('ピンの大きさ（24〜72）','mapSize','number',item.mapSize ?? 36);
+      if (currentSection === 'booths') {
+        form.innerHTML = [
+          field('企画名','title','text',item.title || ''),
+          field('階','floor','select',item.floor || '1F',['1F','2F','3F','4F']),
+          field('場所','place','text',item.place || ''),
+          field('検索キーワード','keywords','text',item.keywords || ''),
+          taglineField(item.catchcopy || ''),
+          cardColorField(item.color || '#ff5a1f'),
+          patternField(item),
+          logoField(item.logo || ''),
+          field('一覧用の短い紹介文','description','textarea',item.description || ''),
+          field('専用ページの詳しい紹介文','detail','textarea',item.detail || item.description || ''),
+          field('マップにピンを表示','mapVisible','select',String(item.mapVisible ?? true),[['true','表示する'],['false','表示しない']]),
+          field('ピンの横位置（0〜100）','mapX','number',item.mapX ?? 50),
+          field('ピンの縦位置（0〜100）','mapY','number',item.mapY ?? 50),
+          field('ピンの大きさ（24〜72）','mapSize','number',item.mapSize ?? 36)
+        ].join('');
+        for (const name of ['mapX','mapY']) {
+          Object.assign(form.elements[name], { min:'0', max:'100', step:'0.1' });
+        }
+        Object.assign(form.elements.mapSize, { min:'24', max:'72' });
+        setupLogoInput();
+        setupPattern();
+      }
       if (currentSection === 'schedule') form.innerHTML = field('開催日','day','select',item.day || 'day1',[['day1','DAY 1'],['day2','DAY 2']]) + field('開始時刻（30分刻み）','time','select',item.time || '09:00',scheduleTimes) + field('終了時刻（30分刻み）','endTime','select',item.endTime || defaultEndTime(item.time || '09:00'),scheduleTimes) + field('表示する名前','title','text',item.title || '') + field('会場','place','select',normalizeVenue(item.place) || '外ステージ',scheduleVenues) + field('種類','category','select',item.category || 'EVENT',['STAGE','MUSIC','EVENT','PLAY']);
       if (currentSection === 'countdown') form.innerHTML = field('1日目 開始日時','day1Start','datetime-local',item.day1Start) + field('1日目 終了日時','day1End','datetime-local',item.day1End) + field('2日目 開始日時','day2Start','datetime-local',item.day2Start) + field('2日目 終了日時','day2End','datetime-local',item.day2End) + '<p class="wide countdown-help">開催前はカウントダウン、開催時間中は「聖光祭 開催中」、1日目終了後は翌日の開始まで「明日の開催までお待ちください」、2日目終了後は「聖光祭は閉幕しました」と自動表示します。</p>';
       if (currentSection === 'schedule') form.elements.time.addEventListener('change', () => { if (form.elements.endTime.value <= form.elements.time.value) form.elements.endTime.value = defaultEndTime(form.elements.time.value); });
-      if (currentSection === 'booths') setupLogoInput();
     }
 
     function selectRecord(id) {
@@ -228,7 +648,9 @@
     document.querySelectorAll('[data-section]').forEach(button => button.addEventListener('click', () => {
       document.querySelectorAll('[data-section]').forEach(item => item.classList.remove('active'));
       button.classList.add('active'); currentSection = button.dataset.section; selectedId = null;
-      document.querySelector('#new-button').hidden = currentSection === 'countdown';
+      const isSetting = currentSection === 'countdown' || currentSection === 'home';
+      document.querySelector('#new-button').hidden = isSetting;
+      document.querySelector('.order-help').hidden = isSetting;
       document.querySelector('#section-title').textContent = sectionInfo[currentSection].title;
       document.querySelector('#section-kicker').textContent = sectionInfo[currentSection].kicker;
       if (currentSection === 'countdown') selectedId = 'countdown';
@@ -239,6 +661,23 @@
 
     form.addEventListener('submit', event => {
       event.preventDefault(); const values = Object.fromEntries(new FormData(form)); delete values.logoFile;
+      if (currentSection === 'home') {
+        for (const [name, allowed] of Object.entries(homeFiles)) {
+          const input = form.elements[name];
+          values[name] = values[name].trim();
+          if (values[name] && !allowed.test(values[name])) {
+            const message = '対応するファイル名を入力してください（例：' + input.placeholder + '）。URLやパソコン上の絶対パス、../ は使えません。';
+            status.textContent = message;
+            input.setCustomValidity(message);
+            input.reportValidity();
+            return;
+          }
+        }
+        Object.assign(data.settings, values);
+        renderForm();
+        status.textContent = 'HOME素材の設定を保存しました。最後に右上の「サイトへ反映」を押してください。';
+        return;
+      }
       if (currentSection === 'countdown') {
         const times = ['day1Start','day1End','day2Start','day2End'].map(key => new Date(values[key]).getTime());
         if (!times.every(Number.isFinite) || !(times[0] < times[1] && times[1] <= times[2] && times[2] < times[3])) { status.textContent = '開始・終了日時を順番どおりに設定してください。'; return; }

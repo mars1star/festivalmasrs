@@ -1,80 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#020c08">
-  <title>ONE LINE | RULES</title>
+  <meta name="theme-color" content="#041a14">
+  <title>ONE LINE の遊び方 | FRONTIER 聖光祭</title>
   <style>
-    :root{--soil:#020c08;--forest:#041a11;--panel:#08271b;--lime:#c7f04a;--green:#4fcb73;--white:#f4f6e9;--pink:#f05aa6;--blue:#67b9ff;--gold:#ffd349;--purple:#a883ff;--line:rgba(199,240,74,.18);--tech:"Arial Narrow","Segoe UI",sans-serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--soil);color:var(--white);font-family:"Segoe UI","Noto Sans JP",sans-serif}a{color:inherit;text-decoration:none}.shell{min-height:100vh;background:radial-gradient(circle at 75% 10%,#0b3826,transparent 38%),linear-gradient(160deg,#020c08,#041a11 65%,#061f16)}
-    .top{position:sticky;z-index:10;top:0;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid var(--line);background:rgba(2,12,8,.82);backdrop-filter:blur(16px);font:700 9px var(--tech);letter-spacing:.14em}.back{color:rgba(244,246,233,.6)}.back b{margin-right:9px;color:var(--lime);font-size:16px}.start{padding:11px 16px;background:var(--lime);color:var(--soil)}
-    main{width:min(1120px,calc(100% - 40px));margin:auto;padding:90px 0 110px}.eyebrow{color:var(--lime);font:700 9px var(--tech);letter-spacing:.2em}.hero{position:relative;padding-bottom:70px;border-bottom:1px solid var(--line)}h1{margin:15px 0 22px;font:800 clamp(60px,12vw,150px)/.78 var(--tech);letter-spacing:-.07em}h1 span{display:block;color:transparent;font-size:.45em;-webkit-text-stroke:1px rgba(244,246,233,.55)}.lead{max-width:660px;margin:0;color:rgba(244,246,233,.62);font-size:15px;line-height:2}.route-mark{position:absolute;right:4%;bottom:42px;width:180px;height:180px;border:1px solid rgba(199,240,74,.18);transform:rotate(45deg)}.route-mark::before,.route-mark::after{content:"";position:absolute;background:var(--lime);box-shadow:0 0 20px var(--lime)}.route-mark::before{left:-6px;top:-6px;width:12px;height:12px}.route-mark::after{right:-6px;bottom:-6px;width:12px;height:12px}
-    section{padding:72px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}.section-head h2{margin:0;font:800 clamp(32px,6vw,72px)/.9 var(--tech);letter-spacing:-.04em}.section-head p{margin:0;color:rgba(244,246,233,.4);font:700 8px var(--tech);letter-spacing:.12em}
-    .quick{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}.quick h2{margin:0 0 26px;font:800 clamp(34px,6vw,68px)/.9 var(--tech);letter-spacing:-.04em}.quick-list{display:grid;gap:7px}.quick-list div{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;padding:14px;border:1px solid var(--line);background:rgba(8,39,27,.55)}.quick-list b{color:var(--lime);font:800 17px var(--tech)}.quick-list strong{display:block;font-size:13px}.quick-list small{display:block;margin-top:4px;color:rgba(244,246,233,.45);font-size:10px}.demo{position:relative;min-height:330px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(circle at 50% 46%,#0b3826,#03130d 68%)}.demo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(199,240,74,.04) 50%),linear-gradient(transparent 49.8%,rgba(199,240,74,.04) 50%);background-size:42px 42px}.demo-line{position:absolute;left:50%;top:45%;width:42%;height:4px;background:var(--lime);box-shadow:0 0 18px var(--lime);transform-origin:left;transform:rotate(-24deg)}.demo-point,.demo-target{position:absolute;left:48%;top:42%;width:18px;height:18px;border:2px solid var(--lime);background:#071f16;transform:rotate(45deg)}.demo-target{left:82%;top:26%;border-color:#f4f6e9}.demo-note{position:absolute;left:18px;top:18px;color:rgba(244,246,233,.48);font:700 7px var(--tech);letter-spacing:.12em}.demo-button{position:absolute;left:50%;bottom:24px;width:170px;padding:17px;text-align:center;background:var(--lime);color:var(--soil);font:800 12px var(--tech);letter-spacing:.12em;transform:translateX(-50%)}.demo-caption{position:absolute;left:50%;bottom:83px;width:100%;text-align:center;color:rgba(244,246,233,.55);font-size:10px;transform:translateX(-50%)}
-    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.step,.mission,.node,.tier{border:1px solid var(--line);background:rgba(8,39,27,.64)}.step{min-height:190px;padding:24px}.step b{color:var(--lime);font:700 24px var(--tech)}.step h3{margin:30px 0 10px;font-size:15px}.step p,.mission p,.node p,.tier p{margin:0;color:rgba(244,246,233,.52);font-size:11px;line-height:1.75}
-    .missions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mission{padding:25px}.mission span{display:block;color:rgba(244,246,233,.35);font:700 7px var(--tech);letter-spacing:.14em}.mission strong{display:block;margin:10px 0 17px;color:var(--lime);font:800 28px var(--tech)}
-    .nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.node{padding:22px}.node i{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border:2px solid currentColor;transform:rotate(45deg);font:800 13px var(--tech);font-style:normal}.node i b{transform:rotate(-45deg)}.node h3{margin:0 0 9px;font:700 11px var(--tech);letter-spacing:.08em}.key{color:var(--gold)}.lock{color:#ff9b4a}.chain{color:#61e6c7}.link{color:var(--blue)}.fuse{color:var(--pink)}.defuse{color:#7fe870}.warp{color:var(--purple)}.exit{color:#c4a9ff}
-    .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.tier{padding:22px}.tier b{display:block;color:var(--lime);font:700 8px var(--tech);letter-spacing:.12em}.tier strong{display:block;margin:12px 0;font:800 20px var(--tech)}.final-tier{border-color:rgba(240,90,166,.48);background:linear-gradient(140deg,rgba(240,90,166,.12),rgba(8,39,27,.7))}.final-tier b,.final-tier strong{color:var(--pink)}
-    .cta{display:flex;justify-content:space-between;align-items:center;padding-top:72px}.cta h2{margin:0;font:800 clamp(35px,7vw,80px)/.88 var(--tech)}.cta a{padding:18px 26px;background:var(--lime);color:var(--soil);font:800 10px var(--tech);letter-spacing:.12em}
-    @media(max-width:760px){main{padding-top:55px}.route-mark{display:none}.quick{grid-template-columns:1fr}.demo{min-height:290px}.steps{grid-template-columns:1fr 1fr}.missions{grid-template-columns:1fr}.nodes{grid-template-columns:1fr 1fr}.tiers{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:12px}.cta{align-items:flex-start;flex-direction:column;gap:28px}}
+    :root{--bg:#041a14;--panel:#09271e;--line:#23473a;--white:#f3fbf5;--mint:#94f0bf;--muted:#abc9bc;--pink:#ff93ac;--mono:Consolas,"Courier New",monospace;--display:"Arial Black","Helvetica Neue",Arial,sans-serif;color-scheme:dark;font-family:Arial,"Yu Gothic","Noto Sans JP",sans-serif;background:var(--bg);color:var(--white);-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body,h1,h2,h3,p{margin:0}
+    body{font-size:1rem;line-height:1.6;background:radial-gradient(ellipse at 80% 0%,#184a3680,transparent 50%),linear-gradient(125deg,#02110d 25%,#06241b 100%);min-height:100svh}
+    button,a{cursor:pointer;font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
+    button{border:0;background:none;padding:0}
+    button:disabled{cursor:default;opacity:.42}
+    button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+    a:hover{color:var(--mint)}
+    svg{display:block}
+    .bar,.nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .bar{height:74px;border-bottom:1px solid #bcf7d62e}
+    .wordmark{display:inline-flex;align-items:center;gap:10px;font:italic 900 1.1rem/1 var(--display);letter-spacing:-.04em}
+    .wordmark svg{width:33px;color:var(--mint)}
+    .nav{font-weight:700;font-size:.94rem;gap:24px}
+    .action{display:inline-flex;justify-content:center;align-items:center;gap:9px;min-height:46px;padding:10px 22px;font-weight:700;font-size:.96rem;line-height:1.4;background:#0e3329;border:1px solid #315e50;transition:background .2s,color .2s}
+    .action:hover:not(:disabled){background:#1c493a;color:white}
+    .action.bright{background:var(--mint);border:0;color:var(--bg);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+    .action.bright:hover{background:#cef9d8;color:var(--bg)}
+    .kicker{font:700 .83rem/1.35 var(--mono);color:var(--mint);letter-spacing:.15em;text-transform:uppercase}
+    .kicker::before,.stripe{content:"";display:inline-block;vertical-align:middle;width:22px;height:12px;margin-right:10px;background:repeating-linear-gradient(to right,currentColor 0 4px,transparent 4px 8px);transform:skewX(-25deg)}
+    h1,.display{font:italic 900 clamp(3rem,6.5vw,7rem)/.96 var(--display);letter-spacing:-.065em;white-space:nowrap}
+    h1 em,.display em{color:var(--mint)}
+    .screen{position:relative;margin:auto;width:min(89vw,1500px);z-index:1}
+    .space{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+    .space::before{content:"";position:absolute;left:-50%;right:-50%;height:72%;top:44%;transform:perspective(450px) rotateX(57deg);transform-origin:50% 0;background-image:linear-gradient(#79dba02a 1px,transparent 1px),linear-gradient(90deg,#79dba02a 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(0deg,black 40%,transparent 100%);animation:grid 34s linear infinite}
+    @keyframes grid{to{background-position:0 64px}}
+    @media(max-width:700px){.screen{width:calc(100% - 36px)}.bar{height:64px}.nav{gap:14px;font-size:.875rem}.wordmark{font-size:1rem;gap:7px}.wordmark svg{width:27px}.action{padding:10px 13px;font-size:.9rem}.kicker{font-size:.8rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+    .screen{max-width:1120px;padding-bottom:70px}
+    .hero{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;padding:clamp(45px,7vw,110px) 0}
+    h1{font-size:clamp(3.3rem,7vw,6.2rem);margin:18px 0 26px}
+    h2{font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.3;letter-spacing:-.04em}
+    h3{font-size:1.1rem;margin:0 0 7px}
+    .lead{font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.85}
+    p:not(.kicker){color:#c8ded3}
+    .demo{position:relative;background:#09271e radial-gradient(#89d5a735 .9px,transparent .9px) center/22px 22px;border:1px solid #34634c;padding:15px 18px 20px;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px)}
+    .demo svg{width:100%;height:auto}
+    .demo figcaption{text-align:center;font-weight:700;color:var(--mint);font-size:.95rem}
+    .demo .line{stroke-dasharray:1;animation:demo 3.8s ease-in-out infinite}
+    .demo .touch{animation:move 3.8s ease-in-out infinite}
+    .demo .spark{animation:flash 3.8s ease-in-out infinite}
+    @keyframes demo{0%,16%{stroke-dashoffset:1}67%,92%{stroke-dashoffset:0}94%,100%{opacity:0}}
+    @keyframes move{0%,16%{transform:translate(0,0)}67%,100%{transform:translate(162px,-97px)}80%,100%{opacity:0}}
+    @keyframes flash{0%,62%{opacity:0}72%,92%{opacity:1}100%{opacity:0}}
+    figure{margin:0}
+    .section{border-top:1px solid #315545;padding-block:48px}
+    .section>.kicker{margin-bottom:12px}
+    .section h2{margin-bottom:26px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    article{display:flex;align-items:start;gap:20px;padding:26px;background:linear-gradient(118deg,#0e3329,#09271e);border:1px solid var(--line)}
+    article>div:first-child{display:flex;align-items:center;gap:6px;min-width:94px}
+    .point{width:36px;height:36px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font:800 1.1rem/1 Arial;color:var(--accent,var(--mint))}
+    .point.current{background:var(--mint);border:4px solid #102d20;color:#02110d;outline:2px solid var(--mint)}
+    .point.goal{color:white;background:linear-gradient(#0b241c,#0b241c) padding-box,linear-gradient(135deg,#58eaff,#e18bff,#ffe293,#73ffad) border-box;border:3px solid transparent;border-radius:7px}
+    .point.arc{position:relative;width:27px;height:27px;margin:4px}
+    .point.arc::after{content:"";position:absolute;inset:-9px;border:4px solid #446d58;border-radius:50%;border-top-color:currentColor}
+    .small{display:inline-block;color:#abc9bc;font:700 .875rem var(--mono);margin-bottom:7px}
+    .cta{border-top:1px solid #315545;padding-top:42px}
+    .cta h2{font:italic 900 clamp(2rem,5vw,4.5rem)/1 var(--display);letter-spacing:-.05em}
+    .cta a{min-height:54px;padding-inline:30px}
+    @media(max-width:840px){.hero,.grid{grid-template-columns:1fr}.demo{max-width:480px}.hero{gap:28px}.section{padding-block:34px}article{padding:18px;gap:12px}.cta{flex-wrap:wrap}.cta a{flex:auto}}
+    @media(max-width:460px){article{display:block}article>div:first-child{margin-bottom:16px}.demo figcaption{font-size:.9rem}.nav{gap:10px}.nav a:first-child{display:none}}
   </style>
 </head>
 <body>
-  <div class="shell">
-    <header class="top"><a class="back" href="index.html"><b>←</b>SITE TOP</a><a class="start" href="game.html">GAME START ↗</a></header>
+  <div class="space" aria-hidden="true"></div>
+  <div class="screen">
+    <header class="bar"><a class="wordmark" href="index.html" aria-label="聖光祭ホーム"><svg viewBox="0 0 50 36" aria-hidden="true"><path fill="#b9f491" d="M14 2H50L46 10H10Z"/><path fill="#68dda4" d="M9 14H36L32 22H5Z"/><path fill="#30b585" d="M4 26H15L11 34H0Z"/></svg>FRONTIER</a><nav class="nav"><a href="index.html">聖光祭</a><a class="action bright" href="game.html">ステージ選択</a></nav></header>
     <main>
       <section class="hero">
-        <p class="eyebrow">DRAG LINE / CONTROL / ROUTE</p>
-        <h1><span>HOW TO PLAY</span>ONE LINE</h1>
-        <p class="lead">目的は、すべての点を一度ずつ通って最後に虹色のGへ着くこと。今いる点から次の点へ線を引っ張ってつなぐ、ルート選びのパズルです。</p>
-        <div class="route-mark" aria-hidden="true"></div>
+        <div>
+          <p class="kicker">HOW TO PLAY</p>
+          <h1>ONE <em>LINE</em></h1>
+          <h2>点をつないで、最後に G へ。</h2>
+          <p class="lead">ミント色の ◆ から次の点までドラッグして離そう。つなぎたい点をタップするだけでも遊べます。</p>
+        </div>
+        <figure class="demo">
+          <svg viewBox="0 0 360 210" role="img" aria-label="ミント色の現在地から、右上の白い点へ線を引く例">
+            <path d="M45 48 91 156" stroke="#94f0bf" stroke-width="3"/>
+            <circle cx="45" cy="48" r="8" fill="#163b2a" stroke="#68ab86" stroke-width="2"/>
+            <path class="line" pathLength="1" d="M91 156 253 59" stroke="#94f0bf" stroke-width="4"/>
+            <circle cx="91" cy="156" r="17" fill="#94f0bf" stroke="#163b2a" stroke-width="4"/>
+            <path d="M91 149 98 156 91 163 84 156Z" fill="#041a14"/>
+            <circle cx="253" cy="59" r="15" fill="#09271e" stroke="#e2f4e9" stroke-width="2.5"/>
+            <circle cx="253" cy="59" r="4" fill="#e2f4e9"/>
+            <circle class="spark" cx="253" cy="59" r="16" fill="#94f0bf"/>
+            <circle class="touch" cx="91" cy="156" r="24" fill="#c3fdda20" stroke="#d6fbe5" stroke-width="2"/>
+            <rect width="31" height="31" rx="5" x="289" y="145" fill="#09271e" stroke="#b3a4ff" stroke-width="3"/>
+            <text x="304.5" y="167" text-anchor="middle" font-size="18" font-weight="700" fill="white">G</text>
+          </svg>
+          <figcaption>次の点で離すと、線が確定します。</figcaption>
+        </figure>
       </section>
-
-      <section class="quick">
-        <div><p class="eyebrow">30 SECOND GUIDE</p><h2>まず、これだけ</h2><div class="quick-list"><div><b>1</b><span><strong>次の点を決める</strong><small>全部の点を一度ずつ通れる順番を考える</small></span></div><div><b>2</b><span><strong>今いる点を押したまま動かす</strong><small>マウスでも指でも同じ操作です</small></span></div><div><b>3</b><span><strong>次の点で離す</strong><small>最後の点は必ず虹色のG</small></span></div></div></div>
-        <div class="demo" aria-label="ゲーム操作のイメージ"><span class="demo-note">DRAG TO TARGET</span><i class="demo-line"></i><i class="demo-point"></i><i class="demo-target"></i><p class="demo-caption">今いる点から次の点へ</p><b class="demo-button">DRAG → RELEASE</b></div>
-      </section>
-
-      <section>
-        <div class="section-head"><h2>BASIC</h2><p>基本操作</p></div>
-        <div class="steps">
-          <article class="step"><b>01</b><h3>今いる点を押す</h3><p>十字マークがある現在点を押します。スマホでは指、PCではマウスを使います。</p></article>
-          <article class="step"><b>02</b><h3>線を引っ張る</h3><p>押したまま次の点まで動かし、その点の上で離すと線がつながります。</p></article>
-          <article class="step"><b>03</b><h3>記号の順番を読む</h3><p>K→Lや1→2など、特殊点は決められた順番で通ります。待つ操作はありません。</p></article>
-          <article class="step"><b>04</b><h3>最後にGへ</h3><p>虹色のGは必ず最後です。途中でGへ接続するとゲームオーバーになります。</p></article>
+      <section class="section">
+        <p class="kicker">MISSION</p><h2>クリアの条件</h2>
+        <div class="grid">
+          <article><div><b class="point current">◆</b><b class="point goal">G</b></div><div><h3>すべての点を一度ずつ通る</h3><p>最初の2点はつながっています。残りを順番に通り、虹色の G を最後に選びます。先に G へ入ると失敗です。</p></div></article>
+          <article><div><svg width="84" height="46" viewBox="0 0 84 46" aria-hidden="true"><path d="M4 5 80 41M4 41 80 5" stroke="#94f0bf" stroke-width="3"/><path d="M42 16 49 23 42 30 35 23Z" fill="#ffd47c"/></svg></div><div><h3>交差の数をぴったり合わせる</h3><p>「交差回数 1 / 2」なら、あと1回。0なら線を交差させません。ドラッグ中の予想回数を見てから離せます。</p></div></article>
         </div>
       </section>
-
-      <section>
-        <div class="section-head"><h2>MISSION</h2><p>ステージごとの条件</p></div>
-        <div class="missions">
-          <article class="mission"><span>CROSS</span><strong>交差回数</strong><p>HUDに表示された回数と同じ数だけ線を交差させます。多くても少なくてもクリアできません。</p></article>
-          <article class="mission"><span>UNDO</span><strong>戻れる回数</strong><p>後半はUNDOに制限があります。最終区間では一手しか戻せません。</p></article>
-          <article class="mission"><span>PHASE LOCK</span><strong>正しい選択肢だけ接続</strong><p>PC・スマホ共通で、現在点の太い円弧と同じ位置に円弧がある正しい選択肢だけがつながります。位置が違う点へ線を引いて離しても接続されません。正解点は光りません。</p></article>
+      <section class="section">
+        <p class="kicker">SPECIAL NODES</p><h2>記号のある点の通り方</h2>
+        <div class="grid">
+          <article style="--accent:#ffda78"><div><b class="point">K</b><b class="point">L</b></div><div><span class="small">STAGE 011 から</span><h3>鍵を取ってロックを開ける</h3><p>先に K を通ると L が使えます。間にほかの点を通っても大丈夫。</p></div></article>
+          <article style="--accent:#6aefbf"><div><b class="point">1</b><b class="point">2</b></div><div><span class="small">STAGE 031 から</span><h3>数字は連続でつなぐ</h3><p>1 の次は必ず 2 へ。2 から先に入ることも、間に別の点を挟むこともできません。</p></div></article>
+          <article><div><b class="point arc">◆</b><b class="point arc" style="--accent:white">·</b></div><div><span class="small">STAGE 031 から</span><h3>太い円弧の向きを合わせる</h3><p>現在地のミント色の弧と、同じ向きに白い弧がある点だけつながります。1手ごとに向きが変わります。</p></div></article>
+          <article style="--accent:#ff91b4"><div><b class="point">F</b><b class="point">D</b></div><div><span class="small">STAGE 051 から</span><h3>ヒューズを3手以内に解除</h3><p>F を通ったら3手以内に D へ。F と D の間には最大2手を挟めます。考える時間は自由です。</p></div></article>
+          <article style="--accent:#b6a1ff"><div><b class="point">W</b><b class="point">E</b></div><div><span class="small">STAGE 061 から</span><h3>ワープで飛び越える</h3><p>W に入ると E へ自動で移動します。ワープを示す点線は交差にも手数にも含めません。E に直接は入れません。</p></div></article>
+          <article><div><b class="point" style="--accent:#ffdc86">◆</b></div><div><span class="small">ALL STAGES</span><h3>戻らずクリアで金のマーク</h3><p>「1手戻る」は失敗直後にも使えます。046 からは回数制限あり。「最初から」で回数もリセット。クリアと自己ベストはこのブラウザに保存します。</p></div></article>
         </div>
       </section>
-
-      <section>
-        <div class="section-head"><h2>SPECIAL NODE</h2><p>特殊ノード</p></div>
-        <div class="nodes">
-          <article class="node key"><i><b>K</b></i><h3>KEY</h3><p>Kを通ると鍵を入手します。鍵を持った状態でLを開けます。</p></article>
-          <article class="node lock"><i><b>L</b></i><h3>LOCK</h3><p>Kを通る前は接続できません。開けると鍵を消費します。</p></article>
-          <article class="node chain"><i><b>1</b></i><h3>LINK 1</h3><p>1へ接続したら、次は必ず2へつなぐ連続ルートです。</p></article>
-          <article class="node link"><i><b>2</b></i><h3>LINK 2</h3><p>1の直後だけ接続できます。2までつなぐとチェイン完成です。</p></article>
-          <article class="node fuse"><i><b>F</b></i><h3>FUSE</h3><p>Fを通ると起動。そこから3手以内にDへ向かいます。</p></article>
-          <article class="node defuse"><i><b>D</b></i><h3>DEFUSE</h3><p>作動中のFを解除します。Fより先にDへは入れません。</p></article>
-          <article class="node warp"><i><b>W</b></i><h3>WARP</h3><p>ワープ入口。接続するとEへ移動します。</p></article>
-          <article class="node exit"><i><b>E</b></i><h3>EXIT</h3><p>ワープ出口。直接接続することはできません。</p></article>
-        </div>
-      </section>
-
-      <section>
-        <div class="section-head"><h2>100 STAGES</h2><p>徐々に難しくなる100面</p></div>
-        <div class="tiers"><article class="tier"><b>001—020</b><strong>INTRO</strong><p>5〜6点。011からK→Lが登場。</p></article><article class="tier"><b>021—040</b><strong>NORMAL</strong><p>7〜8点、交差2〜3回。1→2が登場。</p></article><article class="tier"><b>041—060</b><strong>HARD</strong><p>9〜10点。位相ロック、051からF→Dが登場。</p></article><article class="tier"><b>061—085</b><strong>EXPERT</strong><p>11〜13点。ワープと各ギミックが切り替わります。</p></article><article class="tier final-tier"><b>086—100</b><strong>EXTREME</strong><p>13〜15点、交差8〜15回。終盤は全ルール複合。</p></article></div>
-      </section>
-
-      <div class="cta"><h2>READY TO<br>CONNECT?</h2><a href="game.html">STAGE SELECT →</a></div>
+      <div class="row cta"><h2>READY?</h2><a class="action bright" href="game.html">ステージを選ぶ</a></div>
     </main>
   </div>
 </body>

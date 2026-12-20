@@ -3,40 +3,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#062b1b">
-  <meta name="description" content="第68回聖光祭の展示場所を探せる全画面校内マップ。">
-  <title>CAMPUS MAP | 68th SEIKO FESTA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="map.css?v=germinal-signal-1">
+  <meta name="theme-color" content="#041a14">
+  <meta name="description" content="第68回聖光祭「FRONTIER」の展示場所を探せる全画面校内マップ。">
+  <title>CAMPUS MAP | FRONTIER · 68th SEIKO FESTA</title>
+  <link rel="stylesheet" href="map.css?v=frontier-forest-2">
   <script src="site-data.js"></script>
 </head>
-<body class="signal-theme map-page">
+<body class="frontier map-page">
   <header class="map-header">
-    <a class="back-link" id="map-back" href="index.html" aria-label="前に見ていたページに戻る"><span>←</span> BACK</a>
-    <div class="map-title"><b><em>萌芽</em><span>CAMPUS MAP</span></b><small>展示場所をタップして紹介を見る</small></div>
+    <a class="back-link" id="map-back" href="index.html" aria-label="前に見ていたページに戻る"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>BACK</a>
+    <h1 class="map-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6 3V5"/></svg>CAMPUS MAP <span>校内マップ</span></h1>
     <div class="floor-name" id="floor-name">1F <span>/ GROUND FLOOR</span></div>
   </header>
 
   <main class="map-app">
-    <aside class="map-sidebar">
+    <aside class="map-sidebar" aria-label="展示を探す">
+      <a class="map-brand" href="index.html" aria-label="第68回聖光祭 ホーム"><svg viewBox="0 0 50 36" aria-hidden="true"><path fill="#b9f491" d="M14 2H50L46 10H10Z"/><path fill="#68dda4" d="M9 14H36L32 22H5Z"/><path fill="#30b585" d="M4 26H15L11 34H0Z"/></svg>FRONTIER</a>
       <div class="sidebar-heading">
-        <p>EXHIBITION FINDER</p>
-        <strong><span id="sidebar-count">0</span> BOOTHS</strong>
+        <h2>展示を探す</h2>
+        <strong aria-live="polite"><span id="sidebar-count">0</span> 件</strong>
       </div>
 
       <label class="map-search">
-        <span>⌕</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <input id="map-search" type="search" placeholder="展示名・場所で検索" aria-label="展示を検索">
       </label>
 
       <div class="booth-list" id="booth-list"></div>
-      <p class="list-empty" id="list-empty" hidden>展示が見つかりませんでした。</p>
+      <p class="list-empty" id="list-empty" hidden>この階に該当する展示はありません。</p>
     </aside>
 
     <section class="map-stage" aria-label="校内マップ">
-      <div class="floor-tabs" aria-label="表示する階">
+      <div class="floor-tabs" role="group" aria-label="表示する階">
         <button type="button" class="active" data-floor="1F">1F</button>
         <button type="button" data-floor="2F">2F</button>
         <button type="button" data-floor="3F">3F</button>
@@ -50,12 +48,12 @@
         </div>
       </div>
 
-      <div class="map-hint"><span></span> ピンを押すと展示紹介へ移動します</div>
+      <div class="map-hint"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>ピンを選んで展示を確認</div>
 
       <div class="map-controls" aria-label="マップ操作">
         <button type="button" id="zoom-out" aria-label="縮小">−</button>
         <button type="button" id="zoom-reset" aria-label="表示をリセット">100%</button>
-        <button type="button" id="zoom-in" aria-label="拡大">＋</button>
+        <button type="button" id="zoom-in" aria-label="拡大">+</button>
       </div>
 
       <aside class="map-booth-sheet" id="map-booth-sheet" aria-live="polite" aria-hidden="true">
@@ -66,7 +64,7 @@
           <h2 id="sheet-title">展示名</h2>
           <small id="sheet-description">展示の紹介</small>
         </div>
-        <a class="sheet-detail" id="sheet-detail" href="booth.html">詳細を見る <span>→</span></a>
+        <a class="sheet-detail" id="sheet-detail" href="booth.html">詳細を見る</a>
       </aside>
     </section>
   </main>
@@ -91,6 +89,7 @@
 
     const data = window.SITE_DATA || { booths: [] };
     const booths = Array.isArray(data.booths) ? data.booths : [];
+    const boothNumbers = new Map(booths.map((booth, index) => [booth.id, index + 1]));
     const floorFiles = {
       "1F": "map1.8cgplEnB.svg",
       "2F": "map2.Cs3qd4O4.svg",
@@ -113,7 +112,7 @@
       const color = colorValue(value).slice(1);
       const [r, g, b] = [0, 2, 4].map(index => parseInt(color.slice(index, index + 2), 16) / 255);
       const linear = channel => channel <= .03928 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
-      return .2126 * linear(r) + .7152 * linear(g) + .0722 * linear(b) > .38 ? "#08271b" : "#ffffff";
+      return .2126 * linear(r) + .7152 * linear(g) + .0722 * linear(b) > .18 ? "#000000" : "#ffffff";
     };
     const positionValue = value => Math.min(100, Math.max(0, Number.isFinite(Number(value)) ? Number(value) : 50));
     const sizeValue = value => Math.min(72, Math.max(24, Number(value) || 36));
@@ -174,24 +173,23 @@
           aria-label="${escapeHTML(booth.title)}の紹介を見る"
           data-booth-id="${escapeHTML(booth.id)}"
         >
-          <i><span>${index + 1}</span></i>
+          <i><span>${boothNumbers.get(booth.id)}</span></i>
           <em><b>${escapeHTML(booth.title)}</b><small>${escapeHTML(booth.floor)} · ${escapeHTML(booth.place)}</small></em>
         </a>
       `).join("");
 
-      boothList.innerHTML = visibleBooths.map((booth, index) => `
+      boothList.innerHTML = visibleBooths.map(booth => `
         <a href="booth.html?id=${encodeURIComponent(booth.id)}" data-booth-id="${escapeHTML(booth.id)}">
-          <span style="background:${colorValue(booth.color)};color:${contrastText(booth.color)}">${String(index + 1).padStart(2, "0")}</span>
+          <span style="background:${colorValue(booth.color)};color:${contrastText(booth.color)}">${String(boothNumbers.get(booth.id)).padStart(2, "0")}</span>
           <div><b>${escapeHTML(booth.title)}</b><small>${escapeHTML(booth.place)}</small></div>
-          <i>→</i>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </a>
       `).join("");
     }
 
     function openBoothSheet(booth) {
       const sheet = document.querySelector("#map-booth-sheet");
-      const boothIndex = booths.findIndex(item => item.id === booth.id);
-      document.querySelector("#sheet-marker").textContent = String(boothIndex + 1).padStart(2, "0");
+      document.querySelector("#sheet-marker").textContent = String(boothNumbers.get(booth.id)).padStart(2, "0");
       document.querySelector("#sheet-marker").style.background = colorValue(booth.color);
       document.querySelector("#sheet-marker").style.color = contrastText(booth.color);
       document.querySelector("#sheet-floor").textContent = booth.floor;
@@ -201,14 +199,14 @@
       document.querySelector("#sheet-detail").href = `booth.html?id=${encodeURIComponent(booth.id)}`;
       sheet.classList.add("open");
       sheet.setAttribute("aria-hidden", "false");
-      document.querySelectorAll(".map-pin").forEach(pin => pin.classList.toggle("selected", pin.dataset.boothId === booth.id));
+      document.querySelectorAll("[data-booth-id]").forEach(pin => pin.classList.toggle("selected", pin.dataset.boothId === booth.id));
     }
 
     function closeBoothSheet() {
       const sheet = document.querySelector("#map-booth-sheet");
       sheet.classList.remove("open");
       sheet.setAttribute("aria-hidden", "true");
-      document.querySelectorAll(".map-pin").forEach(pin => pin.classList.remove("selected"));
+      document.querySelectorAll("[data-booth-id]").forEach(pin => pin.classList.remove("selected"));
     }
 
     document.addEventListener("click", event => {
@@ -220,6 +218,7 @@
       openBoothSheet(booth);
     });
     document.querySelector("#sheet-close").addEventListener("click", closeBoothSheet);
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeBoothSheet(); });
 
     function applyTransform() {
       transform.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
@@ -246,12 +245,15 @@
     }
 
     async function loadFloorMap(floor) {
+      const request = ++mapRequest;
+      floorMap.dataset.floor = floor;
       floorMap.classList.add("loading");
       floorMap.setAttribute("aria-label", `校内マップ ${floor.replace("F", "階")}`);
       try {
         const response = await fetch(floorFiles[floor], { cache: "no-store" });
         if (!response.ok) throw new Error("Map load failed");
         const source = await response.text();
+        if (request !== mapRequest) return;
         const documentSVG = new DOMParser().parseFromString(source, "image/svg+xml");
         const svg = documentSVG.documentElement;
         if (svg.tagName.toLowerCase() !== "svg") throw new Error("Invalid SVG");
@@ -262,17 +264,24 @@
         if (viewBox?.length === 4 && viewBox[2] > 0 && viewBox[3] > 0) floorAspects[floor] = viewBox[2] / viewBox[3];
         floorMap.replaceChildren(document.importNode(svg, true));
       } catch (error) {
+        if (request !== mapRequest) return;
         floorMap.innerHTML = `<object type="image/svg+xml" data="${floorFiles[floor]}" aria-label="校内マップ ${floor.replace("F", "階")}"></object>`;
       } finally {
-        floorMap.classList.remove("loading");
-        fitMapSpace();
+        if (request === mapRequest) {
+          floorMap.classList.remove("loading");
+          fitMapSpace();
+        }
       }
     }
 
     function selectFloor(floor) {
       activeFloor = floorFiles[floor] ? floor : "1F";
       closeBoothSheet();
-      floorButtons.forEach(button => button.classList.toggle("active", button.dataset.floor === activeFloor));
+      floorButtons.forEach(button => {
+        const selected = button.dataset.floor === activeFloor;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
       document.querySelector("#floor-name").innerHTML = `${activeFloor} <span>/ ${floorLabels[activeFloor]}</span>`;
       fitMapSpace();
       loadFloorMap(activeFloor);
@@ -281,7 +290,7 @@
     }
 
     floorButtons.forEach(button => button.addEventListener("click", () => selectFloor(button.dataset.floor)));
-    searchInput.addEventListener("input", renderPins);
+    searchInput.addEventListener("input", () => { closeBoothSheet(); renderPins(); });
     window.addEventListener("resize", () => { resetMap(); fitMapSpace(); });
 
     viewport.addEventListener("wheel", event => {
@@ -343,6 +352,7 @@
     });
     document.querySelector("#zoom-reset").addEventListener("click", resetMap);
 
+    let mapRequest = 0;
     const requestedBooth = new URLSearchParams(location.search).get("booth");
     const requestedItem = booths.find(booth => booth.id === requestedBooth);
     selectFloor(requestedItem?.floor || "1F");
