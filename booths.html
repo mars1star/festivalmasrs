@@ -19,7 +19,7 @@
     .directory #booths{position:relative;isolation:isolate;min-height:calc(100svh - var(--header));padding:clamp(46px,5vw,84px) 0 max(86px,env(safe-area-inset-bottom))}
     .directory #booths::before{content:"";position:absolute;z-index:-1;inset:0 0 auto auto;width:66%;height:340px;pointer-events:none;background:repeating-linear-gradient(119deg,transparent 0 18px,#75f0b321 18px 19px);mask-image:linear-gradient(to bottom,#000,transparent),linear-gradient(to left,#000,transparent);mask-composite:intersect}
     .directory #booths .section-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:clamp(30px,3vw,48px)}
-    .directory h1{font:italic 900 clamp(3.25rem,7.45vw,7.55rem)/.98 var(--display);letter-spacing:-.055em}
+    .directory h1{font:700 clamp(3.25rem,7.45vw,7.55rem)/.98 var(--display);letter-spacing:-.035em}
     .directory .search{border-radius:5px;background:#021610a3}
     .directory .finder{margin-bottom:26px}
     .directory-count{display:flex;align-items:center;gap:17px;color:var(--muted);margin:0 0 18px;font-size:.94rem}
@@ -30,7 +30,7 @@
     .directory #booth-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(12px,1.3vw,20px)}
     .directory #booth-grid article{min-width:0;scroll-margin-top:18px}
     .directory #booth-grid article:target .booth-card{outline:2px solid var(--mint);outline-offset:-2px}
-    .directory .booth-card{display:grid;grid-template-columns:clamp(200px,23vw,312px) minmax(0,1fr) auto auto;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(24px,3vw,48px);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+    .directory .booth-card{display:grid;grid-template-columns:clamp(200px,23vw,312px) minmax(0,1fr) auto auto;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(24px,3vw,48px);border-radius:5px}
     .directory .card-art{align-self:stretch;aspect-ratio:auto;min-height:clamp(142px,13vw,182px);padding:8%}
     .directory .card-art b{font-size:clamp(1.25rem,13cqw,2.15rem);max-width:100%}
     .directory .card-art .booth-pattern{right:-16%;width:86%}
@@ -60,12 +60,12 @@
       .directory .brand svg{width:1.6em;margin-right:.35em}
       .directory .map-label,.directory .card-art b{display:none}
       .directory-count{margin-bottom:12px}
-      .directory .booth-card{grid-template-columns:clamp(60px,18vw,105px) minmax(0,1fr) auto;gap:clamp(10px,3.3vw,20px);padding-right:clamp(10px,3.3vw,20px);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%)}
+      .directory .booth-card{grid-template-columns:clamp(60px,18vw,105px) minmax(0,1fr) auto;gap:clamp(10px,3.3vw,20px);padding-right:clamp(10px,3.3vw,20px);border-radius:5px}
       .directory .card-art{min-height:126px;align-items:flex-end;padding:12%}
       .directory .card-art .booth-pattern{width:175%;top:32%;right:-47%;opacity:.79;mask-image:linear-gradient(black 20%,#000a 63%,transparent 93%)}
-      .directory .booth-no{display:block;font:italic 900 clamp(1.22rem,6.5vw,2rem)/1 var(--display);letter-spacing:-.05em;overflow-wrap:anywhere}
+      .directory .booth-no{display:block;font:700 clamp(1.22rem,6.5vw,2rem)/1 var(--display);letter-spacing:-.05em;overflow-wrap:anywhere}
       .directory .booth-summary{padding-block:15px}
-      .directory .compact-copy{display:block;color:var(--mint);font:italic 700 clamp(.64rem,2.5vw,.78rem)/1.25 var(--display);margin-top:9px;letter-spacing:.01em}
+      .directory .compact-copy{display:block;color:var(--mint);font:700 clamp(.64rem,2.5vw,.78rem)/1.25 var(--display);margin-top:9px;letter-spacing:.01em}
       .booth-room{gap:7px;font-size:.75rem;line-height:1.4}
       .booth-room span{font-size:.73rem;padding:1px 5px}
       .booth-summary h2{font-size:clamp(1rem,4.5vw,1.28rem);margin-block:3px 5px}

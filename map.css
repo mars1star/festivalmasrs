@@ -6,7 +6,7 @@
   --muted:#abc9bc;
   --line:rgba(171,201,188,.22);
   --jade:#126448;
-  --cut:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  --cut:inset(0 round 5px);
   --top:76px;
   --safe:env(safe-area-inset-bottom,0px);
 }
@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}
 .back-link,.map-title,.floor-name{display:flex;align-items:center;gap:10px}
 .back-link{justify-self:start;min-height:44px;color:var(--paper);letter-spacing:.08em;font-size:.875rem;font-weight:700}
 .back-link .icon,.map-title .icon,.back-link:hover{color:var(--mint)}
-.map-title{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);font-weight:900;font-style:italic;letter-spacing:-.04em}
+.map-title{margin:0;font-size:clamp(1.35rem,2vw,1.75rem);font-weight:700;font-style:normal;letter-spacing:-.04em}
 .map-title .icon{width:1.6rem;height:1.6rem}
 .map-title span{font-style:normal;font-weight:500;color:var(--muted);font-size:.875rem;letter-spacing:.06em;padding:0 0 0 8px}
 .floor-name{justify-self:end;color:var(--mint);font-size:1.5rem;letter-spacing:-.04em;font-weight:700}
@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 /* Booth finder */
 .map-app{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));display:grid;grid-template-columns:clamp(286px,25vw,376px) minmax(0,1fr)}
 .map-sidebar,.map-stage{position:relative;min-width:0;min-height:0}
-.map-brand{display:flex;align-items:center;align-self:flex-start;gap:10px;letter-spacing:.055em;line-height:1.1;font-weight:900;font-style:italic;font-size:1.25rem;margin-bottom:9px}
+.map-brand{display:flex;align-items:center;align-self:flex-start;gap:10px;letter-spacing:.055em;line-height:1.1;font-weight:700;font-style:normal;font-size:1.25rem;margin-bottom:9px}
 .map-brand svg{width:33px;height:auto}
 .map-brand:hover{color:var(--mint)}
 .map-sidebar{display:flex;flex-direction:column;gap:20px;background:linear-gradient(148deg,#0e3329,transparent 48%),var(--panel);padding:32px clamp(18px,2vw,32px) max(20px,var(--safe))}
@@ -49,7 +49,7 @@ a{color:inherit;text-decoration:none}
 .booth-list:empty{display:none}
 .booth-list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line);transition:background-color .2s;outline-offset:-2px}
 .booth-list a:hover,.booth-list .selected{background:#94f0bf12;box-shadow:inset 2px 0 var(--mint)}
-.booth-list a>span,.sheet-marker{display:grid;place-items:center;width:40px;height:40px;clip-path:var(--cut);font-size:1rem;font-style:italic;font-weight:800;letter-spacing:-.04em}
+.booth-list a>span,.sheet-marker{display:grid;place-items:center;width:40px;height:40px;clip-path:var(--cut);font-size:1rem;font-style:normal;font-weight:800;letter-spacing:-.04em}
 .booth-list b,.booth-list small{display:block;overflow-wrap:anywhere}
 .booth-list small{font-size:.875rem;color:var(--muted);margin-top:3px}
 .booth-list .icon{color:var(--muted);width:18px;transition:transform .2s}
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 .floor-map svg *{vector-effect:non-scaling-stroke}
 .floor-map[data-floor="1F"] svg .cls-2{fill:#b6e7cc}
 .map-pin{position:absolute;left:var(--pin-x);top:var(--pin-y);z-index:1;width:var(--pin-size);height:calc(var(--pin-size) * 1.18);pointer-events:auto;transform:translate(-50%,-100%);animation:pin-in .3s ease-out both var(--pin-delay)}
-.map-pin>i{display:grid;place-items:center;height:100%;width:100%;border:max(3px,calc(var(--pin-size)*.1)) solid white;border-radius:50% 50% 50% 4px;background:var(--pin-color);box-shadow:0 0 0 1px #041a1430,-3px 4px 8px #041a142b;transform:rotate(-45deg);transition:box-shadow .18s}
+.map-pin>i{font-style:normal;display:grid;place-items:center;height:100%;width:100%;border:max(3px,calc(var(--pin-size)*.1)) solid white;border-radius:50% 50% 50% 4px;background:var(--pin-color);box-shadow:0 0 0 1px #041a1430,-3px 4px 8px #041a142b;transform:rotate(-45deg);transition:box-shadow .18s}
 .map-pin>i span{font-style:normal;font-weight:800;line-height:1;font-size:max(.75rem,calc(var(--pin-size)*.32));color:var(--pin-text);transform:rotate(45deg)}
 .map-pin::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(36px,100%);height:max(40px,100%);transform:translate(-50%,-50%)}
 .map-pin.selected,.map-pin:focus-visible,.map-pin:hover{z-index:4}

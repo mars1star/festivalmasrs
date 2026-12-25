@@ -3,7 +3,7 @@
   --paper:#f3fbf5;
   --mint:#94f0bf;
   --muted:#abc9bc;
-  --cut:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,13px 100%,0 calc(100% - 13px));
+  --cut:inset(0 round 5px);
   --booth-color:#ff5a1f;
   --hairline:rgba(177,224,203,.2);
   --gutter:max(clamp(22px,7vw,100px),calc((100vw - 1300px)/2));
@@ -22,7 +22,7 @@ p,h1,h2{margin:0;overflow-wrap:anywhere}
 .detail-header a:first-child{justify-self:start}
 .detail-header a:last-child{justify-self:end}
 .detail-header a:hover,.detail-header .icon{color:var(--mint)}
-.detail-header .detail-brand{font-size:1.25rem;letter-spacing:-.055em;line-height:1;white-space:nowrap;font-weight:900;font-style:italic}
+.detail-header .detail-brand{font-size:1.25rem;letter-spacing:-.035em;line-height:1;white-space:nowrap;font-weight:700;font-style:normal}
 .detail-brand svg{width:37px;height:auto}
 .detail-brand sup{font-size:.56em;letter-spacing:-.03em;color:var(--mint)}
 
@@ -33,10 +33,10 @@ p,h1,h2{margin:0;overflow-wrap:anywhere}
 .detail-hero::after{background:linear-gradient(#8ac5a914 1px,transparent 1px),linear-gradient(90deg,#8ac5a914 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(100deg,transparent 12%,#000 73%,transparent)}
 .detail-copy{animation:rise .75s cubic-bezier(.22,.65,.3,1) both}
 .kicker{display:flex;align-items:center;gap:12px;font-size:.875rem;letter-spacing:.11em;font-weight:700;color:var(--mint)}
-.kicker i{display:inline-block;width:1px;height:15px;background:var(--muted);transform:skew(-23deg)}
+.kicker i{display:inline-block;width:1px;height:15px;background:var(--muted)}
 .kicker span{font-variant-numeric:tabular-nums;color:var(--paper);letter-spacing:.07em}
 .detail-copy h1{font-size:clamp(2.75rem,5.65vw,5.625rem);line-height:1.22;font-weight:900;letter-spacing:-.045em;margin-block:26px 14px;text-wrap:balance}
-.catchcopy{font-size:clamp(1.45rem,2.85vw,3rem);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:1.2;color:var(--paper);color:color-mix(in srgb,var(--booth-color) 55%,white)}
+.catchcopy{font-size:clamp(1.45rem,2.85vw,3rem);font-weight:700;font-style:normal;letter-spacing:-.04em;line-height:1.2;color:var(--paper);color:color-mix(in srgb,var(--booth-color) 55%,white)}
 .catchcopy:empty{display:none}
 .location{display:flex;align-items:center;gap:10px;line-height:1.45;margin-top:clamp(24px,3vw,44px);font-weight:600}
 .location b{padding:5px 12px 4px;border:1px solid var(--hairline);font-variant-numeric:tabular-nums;background:#041a1477}
@@ -47,13 +47,13 @@ p,h1,h2{margin:0;overflow-wrap:anywhere}
 .detail-logo-frame,.detail-number{position:absolute;display:grid;place-items:center;inset:29%;background:var(--paper);overflow:hidden;clip-path:var(--cut)}
 .detail-logo-frame{padding:2.75%;background:white}
 .detail-logo{display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
-.detail-number{font-weight:900;font-style:italic;font-size:clamp(3rem,7vw,7rem);letter-spacing:-.075em;color:var(--ink);background:color-mix(in srgb,var(--booth-color) 35%,white)}
+.detail-number{font-weight:700;font-style:normal;font-size:clamp(3rem,7vw,7rem);letter-spacing:-.075em;color:var(--ink);background:color-mix(in srgb,var(--booth-color) 35%,white)}
 .detail-logo-frame:not([hidden])+.detail-number{display:none}
 
 /* Information and adjacent booths */
 .detail-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:5vw;padding:clamp(58px,6vw,96px) var(--gutter);background:var(--paper);color:var(--ink)}
 .detail-label{font-size:1.0625rem;letter-spacing:.06em}
-.detail-label span{display:block;font-size:clamp(3rem,5vw,4.875rem);font-weight:900;font-style:italic;line-height:1;letter-spacing:-.065em;margin-bottom:12px}
+.detail-label span{display:block;font-size:clamp(3rem,5vw,4.875rem);font-weight:700;font-style:normal;line-height:1;letter-spacing:-.045em;margin-bottom:12px}
 .detail-description p{max-width:38em;font-size:clamp(1.125rem,1.5vw,1.4375rem);line-height:1.92;letter-spacing:.025em;white-space:pre-line;font-weight:500}
 .map-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;margin-top:32px;background:var(--ink);color:var(--paper);clip-path:var(--cut);padding:14px 30px;font-weight:700;transition:background-color .2s,color .2s}
 .map-button .icon{color:var(--mint)}
